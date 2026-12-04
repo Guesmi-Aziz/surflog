@@ -1,0 +1,75 @@
+# SurfLog — Backend
+
+Node ≥ 22.13, Express, SQLite intégré (`node:sqlite`, rien à compiler).
+
+```bash
+npm install
+npm start                    # http://localhost:3000/api (base créée et remplie au premier lancement)
+npm test                     # base en mémoire, Open-Meteo remplacé par un faux
+npm run fetch:spots          # rafraîchir les spots officiels (jeu de données annuel)
+npm run snapshot:conditions  # enregistrer des conditions réelles pour les spots de démo (secours hors ligne)
+```
+
+## Données
+
+| Donnée | Stratégie | Source |
+|---|---|---|
+| 2 054 sites de baignade **côtiers** (métropole + outre-mer) et leur classement officiel | **Téléchargée**, versionnée dans `data/sources/spots-cotiers.json` | [data.gouv.fr — Qualité des sites de baignade](https://www.data.gouv.fr/datasets/qualite-des-sites-de-baignade-1/) (TACCT, Licence Ouverte 2.0) |
+| Vagues, houle, température de l'eau, hauteur d'eau (marée), vent, météo | **API en direct**, cache d'1 h par spot dans SQLite | [Open-Meteo](https://open-meteo.com/) Marine + Forecast (CC BY 4.0, sans clé) |
+| Secours hors ligne pour la démo | `data/sources/conditions-snapshot.json` (10 spots Côte basque et Landes) | Open-Meteo |
+| Sessions | Collectées par l'application | — |
+
+Le classement officiel repose uniquement sur les prélèvements de **l'été**. La surveillance toute
+l'année est justement ce que demande Surfrider.
+
+### Conditions en direct
+
+- **Cache** : au plus un appel à Open-Meteo par spot et par heure (`CONDITIONS_TTL_MIN`). Les
+  requêtes simultanées pour un même spot partagent le même appel.
+- **Secours** : si Open-Meteo est injoignable, la dernière réponse enregistrée est servie avec
+  `stale: true` et `fetchedAt`. Sans aucune réponse enregistrée : `503`.
+- **Marées** : pleines et basses mers calculées à partir de la hauteur d'eau horaire du modèle
+  marin, au point de grille au large le plus proche du spot. Indicatives à l'heure près ; le
+  marnage est faible en Méditerranée.
+- **Fenêtre** : `past_days=1`, pour qu'une session saisie le lendemain récupère ses conditions ;
+  `timezone=auto` pour l'outre-mer.
+
+## Modèle de session (fiche Surfrider)
+
+| Fiche | Champ de l'API |
+|---|---|
+| Ville, Spot | `spotId` (la ville est la commune du spot) |
+| Nom du Waterman | `waterman` (pseudonyme) |
+| Date, heure de début, heure de fin | `date`, `startTime`, `endTime` |
+| Durée (hh:mm) | `declaredDuration`, ou calculée à partir des heures / mesurée par le chrono (`timer: true`) |
+| Fréquentation | `attendance.{swimmers, nauticalUsers, boatsFishing, boatsLeisure, boatsSailing}` |
+| Produits utilisés | `products[]` (les 9 éléments de la fiche) + `productsOther` |
+| Pollution visible | `pollution[]`, `wasteLevel`, `notes` |
+| Symptômes (plus tard) | `PATCH /sessions/:id/health` avec `healthConsent: true` |
+| Conditions | copiées automatiquement depuis Open-Meteo à l'heure de début |
+
+Règles :
+- **Contrôle à la source** : une durée incohérente (écart de plus de 15 min avec les heures), une fin
+  avant le début, une date dans le futur ou un code inconnu donnent un `400` qui liste tous les
+  problèmes.
+- **Synchronisation hors ligne** : l'application génère un `clientId`. Une session renvoyée avec le
+  même `clientId` n'est pas dupliquée (`200`, `created: false`).
+- **Données de santé (RGPD)** : les symptômes ne sont enregistrés qu'avec un accord explicite, et
+  seul·e l'auteur·e de la session peut les ajouter. Il n'y a pas encore d'authentification : le
+  contrôle de l'auteur·e porte sur le pseudonyme. Les routes de lecture ne renvoient donc jamais les
+  symptômes, seulement `healthReported`. Surfrider les obtiendra sous forme agrégée.
+
+## API (`/api`)
+
+| Méthode | Route | Notes |
+|---|---|---|
+| GET | `/reference` | Listes : activités, produits, fréquentation, pollution, symptômes |
+| GET | `/spots?near=lat,lon` / `?q=` / `?department=` | `limit` ≤ 100 ; jamais la liste complète d'un coup |
+| GET | `/spots/:id` | Détail + classement officiel |
+| GET | `/spots/:id/conditions` | `current`, `hourly` (J → J+2), `tides.upcoming`, `stale`, `fetchedAt` |
+| GET | `/sessions?waterman=` | Historique (ou dernières sessions reçues), sans les symptômes |
+| GET | `/sessions/:id` | Sans les symptômes |
+| POST | `/sessions` | `201` si créée, `200` si déjà reçue (même `clientId`) |
+| PATCH | `/sessions/:id/health` | `{ waterman, symptoms[], healthConsent: true }` |
+
+Erreurs : toujours `{ message }`, en français.
