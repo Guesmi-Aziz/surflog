@@ -99,7 +99,7 @@ export const duplicateSessionRule = {
 export const implausibleDurationRule = {
   type: 'IMPLAUSIBLE_DURATION',
   validationRule:
-    `Une session de plus de ${humanDuration(MAX_PLAUSIBLE_MINUTES)} d’affilée dans l’eau, ou qui se termine après la nuit tombée, n’est pas plausible en surf : la durée est probablement fausse (chrono pas arrêté en sortant de l’eau).`,
+    `Une session de plus de ${humanDuration(MAX_PLAUSIBLE_MINUTES)} d’affilée dans l’eau n’est pas plausible en surf : la durée est probablement fausse (chrono pas arrêté en sortant de l’eau, ou heures mal saisies). L’heure du coucher du soleil au spot est donnée comme preuve supplémentaire.`,
   detect(sessions, { spot } = {}) {
     const reliable = reliableSessions(sessions);
     return sessions

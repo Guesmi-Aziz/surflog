@@ -62,6 +62,11 @@ export function SessionForm({ draft, waterman, reference, onChange, onDiscard, o
           <strong>{draft.spot.label}</strong>, {draft.spot.commune}
           <span className="tag">{labelOf(reference?.activities, draft.activity)}</span>
         </p>
+        {draft.forgottenTimer && (
+          <p className="note note--warn" role="status">
+            Le chrono a tourné jusqu’au lendemain : indiquez l’heure à laquelle vous êtes sorti·e de l’eau.
+          </p>
+        )}
         {!editTimes ? (
           <div className="recap__time">
             <span className="recap__duration">{duration(minutes)}</span>
@@ -124,7 +129,7 @@ export function SessionForm({ draft, waterman, reference, onChange, onDiscard, o
       {error && <p className="note note--bad" role="alert">{error}</p>}
 
       <div className="form-actions">
-        <button type="submit" className="btn btn--primary btn--block" disabled={sending || !reference}>
+        <button type="submit" className="btn btn--primary btn--block" disabled={sending}>
           {sending ? <Loader2 className="spin" size={20} aria-hidden="true" /> : <Send size={20} aria-hidden="true" />}
           Envoyer la session
         </button>

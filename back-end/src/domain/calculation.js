@@ -40,7 +40,7 @@ export function describeCalculation(result, calc) {
     calculationRule:
       `Somme des durées dans l’eau des ${calc.countedSessions} sessions enregistrées à ${result.spotLabel}, ` +
       `du ${frDate(result.periodStart)} au ${frDate(result.periodEnd)}. ` +
-      'Durée d’une session = heure de sortie − heure d’entrée (chrono ou heures saisies).',
+      'Durée d’une session = heure de sortie − heure d’entrée (chrono ou heures saisies), ou la durée saisie quand seule la durée est connue.',
     inputs: [
       { label: 'Sessions comptées', value: calc.countedSessions, unit: 'sessions' },
       { label: 'Surfeur·euse·s', value: calc.surfers, unit: 'personnes' },

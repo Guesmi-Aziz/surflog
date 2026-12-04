@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowDown, CloudOff, CloudRain, Loader2, MapPin, RefreshCw, Waves } from 'lucide-react';
 import { api } from '../lib/api.js';
@@ -17,20 +17,23 @@ const fetchedLabel = (iso) => TIME_FMT.format(new Date(iso)).replace(':', 'h');
  */
 function useConditions(spotId) {
   const [state, setState] = useState({ data: null, error: null, loading: false, offline: false });
+  const latest = useRef(spotId);
   const reload = useCallback(async () => {
     if (!spotId) return;
     const key = `conditions:${spotId}`;
-    setState({ data: load(key), error: null, loading: true, offline: false });
+    // After a quick change of spot, the answer for the previous one is saved but not shown.
+    const show = (next) => { if (latest.current === spotId) setState(next); };
+    show({ data: load(key), error: null, loading: true, offline: false });
     try {
       const data = await api.conditions(spotId);
       save(key, data);
-      setState({ data, error: null, loading: false, offline: false });
+      show({ data, error: null, loading: false, offline: false });
     } catch (error) {
       const copy = load(key);
-      setState({ data: copy, error: copy ? null : error.message, loading: false, offline: Boolean(copy) });
+      show({ data: copy, error: copy ? null : error.message, loading: false, offline: Boolean(copy) });
     }
   }, [spotId]);
-  useEffect(() => { reload(); }, [reload]);
+  useEffect(() => { latest.current = spotId; reload(); }, [spotId, reload]);
   return { ...state, reload };
 }
 

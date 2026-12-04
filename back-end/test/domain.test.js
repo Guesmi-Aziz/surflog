@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { distanceKm, spotId, spotLabel } from '../src/domain/spots.js';
 import { localHour, tideExtremes } from '../src/services/conditionsService.js';
-import { minutesBetween, parseHHMM, toHHMM } from '../src/domain/time.js';
+import { isIsoDate, minutesBetween, normalizeHHMM, parseHHMM, toHHMM } from '../src/domain/time.js';
 
 test('spot labels and ids', () => {
   assert.equal(spotLabel('COTE DES BASQUES'), 'Côte des Basques');
@@ -21,6 +21,17 @@ test('time helpers', () => {
   assert.equal(parseHHMM('ab'), null);
   assert.equal(minutesBetween('09:30', '10:45'), 75);
   assert.equal(toHHMM(95), '01:35');
+  assert.equal(normalizeHHMM('7:05'), '07:05');
+  assert.equal(normalizeHHMM('7h05'), null);
+});
+
+test('dates must exist in the calendar', () => {
+  assert.equal(isIsoDate('2026-11-30'), true);
+  assert.equal(isIsoDate('2028-02-29'), true); // leap year
+  assert.equal(isIsoDate('2026-02-29'), false);
+  assert.equal(isIsoDate('2026-02-31'), false);
+  assert.equal(isIsoDate('2026-13-01'), false);
+  assert.equal(isIsoDate('26-11-30'), false);
 });
 
 test('local hour at the spot', () => {

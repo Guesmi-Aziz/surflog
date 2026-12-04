@@ -45,7 +45,11 @@ export default function DashboardPage() {
             <p className="trust__text">
               {stats.pending
                 ? `${stats.pending} anomalie${stats.pending > 1 ? 's' : ''} dans les données sources ${stats.pending > 1 ? 'peuvent' : 'peut'} fausser ce chiffre.`
-                : `Les ${stats.anomalies} anomalies détectées ont été traitées.`}
+                : stats.anomalies === 0
+                  ? 'Aucune anomalie détectée dans les données sources.'
+                  : stats.anomalies === 1
+                    ? 'L’anomalie détectée a été traitée.'
+                    : `Les ${stats.anomalies} anomalies détectées ont été traitées.`}
             </p>
             <Link className="btn btn--primary" to="/surfrider/verification">
               <SearchCheck size={18} aria-hidden="true" /> Vérifier ce résultat

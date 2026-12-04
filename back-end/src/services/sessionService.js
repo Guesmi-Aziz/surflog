@@ -5,7 +5,7 @@
  */
 import { randomUUID } from 'node:crypto';
 import { ACTIVITIES, ATTENDANCE, POLLUTION_SIGNS, PRODUCTS, SYMPTOMS, WASTE_LEVELS, codes } from '../domain/reference.js';
-import { isClockTime, isIsoDate, minutesBetween, parseHHMM, toHHMM } from '../domain/time.js';
+import { isClockTime, isIsoDate, minutesBetween, normalizeHHMM, parseHHMM, toHHMM } from '../domain/time.js';
 import { badRequest, notFound } from '../errors.js';
 
 const ACTIVITY = codes(ACTIVITIES);
@@ -15,6 +15,9 @@ const SYMPTOM = codes(SYMPTOMS);
 const WASTE = codes(WASTE_LEVELS);
 const ATTENDANCE_COLUMNS = { swimmers: 'swimmers', nauticalUsers: 'nautical_users', boatsFishing: 'boats_fishing', boatsLeisure: 'boats_leisure', boatsSailing: 'boats_sailing' };
 const DURATION_TOLERANCE_MIN = 15;
+const DAY_MINUTES = 24 * 60;
+/** Oldest accepted date: paper forms can be typed in late, but not from another era. */
+const EARLIEST_DATE = '2000-01-01';
 const MAX_COUNT = 10_000;
 
 const text = (v, max) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, max) : null);
@@ -127,8 +130,9 @@ export function createSessionService(db, { spots, conditions, now = () => new Da
     if (!ACTIVITY.has(s.activity)) errors.push('une activité de la liste');
     // The session date is local to the spot (up to UTC+12 overseas): allow UTC today + 1 day.
     const latest = new Date(now().getTime() + 86_400_000).toISOString().slice(0, 10);
-    if (!isIsoDate(s.date)) errors.push('la date (AAAA-MM-JJ)');
+    if (!isIsoDate(s.date)) errors.push('une date valide (AAAA-MM-JJ)');
     else if (s.date > latest) errors.push('une date qui n’est pas dans le futur');
+    else if (s.date < EARLIEST_DATE) errors.push('une date à partir de 2000');
     if (!isClockTime(s.startTime)) errors.push('l’heure de début de baignade (hh:mm)');
     if (s.endTime && !isClockTime(s.endTime)) errors.push('l’heure de fin au format hh:mm');
     if (s.declaredDuration && parseHHMM(s.declaredDuration) === null) errors.push('la durée au format hh:mm');
@@ -144,8 +148,11 @@ export function createSessionService(db, { spots, conditions, now = () => new Da
         errors.push(`une durée cohérente avec les heures (${toHHMM(fromHours)} entre ${s.startTime} et ${s.endTime})`);
       } else { duration = fromHours; source = s.timer ? 'timer' : 'hours'; }
     } else if (declared !== null) {
+      // Same rule as with the hours: the session ends the same day.
       if (declared <= 0) errors.push('une durée supérieure à zéro');
-      else { duration = declared; source = 'declared'; }
+      else if (isClockTime(s.startTime) && parseHHMM(s.startTime) + declared > DAY_MINUTES) {
+        errors.push('une durée qui se termine avant minuit');
+      } else { duration = declared; source = 'declared'; }
     } else if (isClockTime(s.startTime) && !s.endTime) {
       errors.push('l’heure de fin ou la durée de baignade');
     }
@@ -160,6 +167,9 @@ export function createSessionService(db, { spots, conditions, now = () => new Da
     if (errors.length) throw badRequest(`Session incomplète : merci d’indiquer ${errors.join(', ')}.`);
     return {
       ...s, spot, duration, source, attendance, products, pollution, wasteLevel, symptoms,
+      startTime: normalizeHHMM(s.startTime),
+      endTime: s.endTime ? normalizeHHMM(s.endTime) : null,
+      declaredDuration: s.declaredDuration ? normalizeHHMM(s.declaredDuration) : null,
       productsOther: products.includes('autre') ? text(body.productsOther, 120) : null,
       notes: text(body.notes, 500),
     };

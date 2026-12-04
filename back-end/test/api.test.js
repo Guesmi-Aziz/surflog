@@ -150,6 +150,12 @@ test('sessions: timer and declared durations', async () => {
     assert.equal(declared.status, 201);
     assert.equal(declared.body.session.durationMinutes, 65);
     assert.equal(declared.body.session.durationSource, 'declared');
+    assert.equal(declared.body.session.declaredDuration, '01:05', 'stored in the form format hh:mm');
+
+    // Times typed without the leading zero are stored as hh:mm, so they sort correctly.
+    const early = await api.post('/sessions', validSession({ startTime: '7:05', endTime: '8:15', clientId: 'early' }));
+    assert.equal(early.body.session.startTime, '07:05');
+    assert.equal(early.body.session.endTime, '08:15');
   });
 });
 
@@ -167,6 +173,11 @@ test('sessions: invalid input is rejected with every problem listed', async () =
     assert.equal((await api.post('/sessions', validSession({ endTime: '07:00' }))).status, 400);
     assert.equal((await api.post('/sessions', validSession({ endTime: undefined }))).status, 400);
     assert.equal((await api.post('/sessions', validSession({ attendance: { swimmers: -3 } }))).status, 400);
+    assert.match((await api.post('/sessions', validSession({ date: '2026-02-29' }))).body.message, /date valide/);
+    assert.match((await api.post('/sessions', validSession({ date: '1999-12-31' }))).body.message, /à partir de 2000/);
+    const tooLong = await api.post('/sessions', validSession({ startTime: '22:30', endTime: undefined, declaredDuration: '02:00' }));
+    assert.match(tooLong.body.message, /avant minuit/);
+    assert.equal((await api.post('/sessions', validSession({ endTime: undefined, declaredDuration: '30:00' }))).status, 400);
     // Local date one day ahead of UTC (e.g. after midnight in Paris or overseas) is accepted.
     assert.equal((await api.post('/sessions', validSession({ date: '2026-12-05' }))).status, 201);
   });

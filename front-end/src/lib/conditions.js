@@ -21,10 +21,12 @@ export function weatherLabel(code) {
 }
 
 const num = (v, digits = 1) => (v == null ? '—' : v.toLocaleString('fr-FR', { maximumFractionDigits: digits, minimumFractionDigits: digits }));
-export const meters = (v) => `${num(v, 1)} m`;
-export const seconds = (v) => `${num(v, 0)} s`;
-export const kmh = (v) => `${num(v, 0)} km/h`;
-export const celsius = (v) => `${num(v, 0)} °C`;
+// Non-breaking space: a number never wraps away from its unit ("13 km/h").
+const NBSP = '\u00a0';
+export const meters = (v) => `${num(v, 1)}${NBSP}m`;
+export const seconds = (v) => `${num(v, 0)}${NBSP}s`;
+export const kmh = (v) => `${num(v, 0)}${NBSP}km/h`;
+export const celsius = (v) => `${num(v, 0)}${NBSP}°C`;
 
 /** "2026-12-04T13:00" → "13h" */
 export const hourOf = (time) => `${Number(time.slice(11, 13))}h`;

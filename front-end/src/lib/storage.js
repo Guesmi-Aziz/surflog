@@ -24,8 +24,13 @@ function snapshot(key, fallback) {
 
 export function save(key, value) {
   cache.set(key, value);
-  if (value === null || value === undefined) localStorage.removeItem(PREFIX + key);
-  else localStorage.setItem(PREFIX + key, JSON.stringify(value));
+  try {
+    if (value === null || value === undefined) localStorage.removeItem(PREFIX + key);
+    else localStorage.setItem(PREFIX + key, JSON.stringify(value));
+  } catch {
+    // Storage full or blocked (some private modes): the app keeps working for
+    // this visit with the in-memory copy instead of crashing.
+  }
   listeners.forEach((l) => l());
 }
 

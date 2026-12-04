@@ -70,6 +70,7 @@ export default function SessionPage() {
   const [draft, setDraft] = useStored('draft');
   const [result, setResult] = useState(null);
   const [picking, setPicking] = useState(false);
+  const [confirmCancel, setConfirmCancel] = useState(false);
   const [now, setNow] = useState(() => Date.now());
 
   // The chrono is computed from startedAt: it only needs redrawing while it can
@@ -111,14 +112,18 @@ export default function SessionPage() {
   const stop = () => {
     const started = new Date(live.startedAt);
     const ended = new Date();
+    // A session ends the same day. A timer still running the next day was
+    // forgotten: its end time would be wrong, so the surfer is asked for it.
+    const sameDay = localDate(ended) === localDate(started);
     setDraft({
       clientId: newClientId(),
       spot: live.spot,
       activity: live.activity,
       date: localDate(started),
       startTime: localTime(started),
-      endTime: localTime(ended),
-      timer: true,
+      endTime: sameDay ? localTime(ended) : '',
+      timer: sameDay,
+      ...(!sameDay && { forgottenTimer: true }),
     });
     setLive(null);
   };
@@ -135,9 +140,17 @@ export default function SessionPage() {
           <span className="buoy__time">{chrono(now - started.getTime())}</span>
         </Buoy>
         <p className="water__help">Le chrono continue même si l’écran se verrouille.</p>
-        <button type="button" className="btn btn--ghost" onClick={() => setLive(null)}>
-          <X size={18} aria-hidden="true" /> Annuler sans enregistrer
-        </button>
+        {confirmCancel ? (
+          <div className="confirm confirm--water">
+            <span>Arrêter le chrono sans enregistrer la session ?</span>
+            <button type="button" className="btn btn--small btn--danger" onClick={() => { setConfirmCancel(false); setLive(null); }}>Oui, annuler</button>
+            <button type="button" className="btn btn--small btn--ghost" onClick={() => setConfirmCancel(false)}>Non, continuer</button>
+          </div>
+        ) : (
+          <button type="button" className="btn btn--ghost" onClick={() => setConfirmCancel(true)}>
+            <X size={18} aria-hidden="true" /> Annuler sans enregistrer
+          </button>
+        )}
       </div>
     );
   }

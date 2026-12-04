@@ -140,7 +140,7 @@ export default function AnomalyPage() {
   const overview = useAsync(() => api.result(RESULT_ID), []);
   const sources = useAsync(() => api.sources(RESULT_ID), []);
   const history = useAsync(() => api.history(RESULT_ID).then((r) => r.history.filter((h) => h.anomalyId === anomalyId)), [anomalyId]);
-  const a = anomaly.data;
+  const a = anomaly.data?.id === anomalyId ? anomaly.data : null;
   const r = overview.data?.result;
   const evidence = sources.data?.records.filter((s) => a?.affectedRecords.includes(s.id));
   const refresh = () => Promise.all([anomaly.reload(), overview.reload(), history.reload()]);
@@ -169,10 +169,10 @@ export default function AnomalyPage() {
             <p className="correction"><strong>Correction proposée :</strong> {a.proposedCorrection.description}</p>
           </Panel>
 
-          {r && <Simulation anomaly={a} accepted={a.status === 'ACCEPTED'} result={r} />}
+          {r && <Simulation key={a.id} anomaly={a} accepted={a.status === 'ACCEPTED'} result={r} />}
 
           <Panel id="decision-title" title="Votre décision">
-            <Decision anomaly={a} onDone={refresh} />
+            <Decision key={a.id} anomaly={a} onDone={refresh} />
           </Panel>
 
           <Panel id="anomaly-history-title" title="Historique de cette anomalie">

@@ -108,7 +108,9 @@ export function createDataDetectiveService(db, { now = () => new Date() } = {}) 
       ORDER BY date, start_time, submitted_at, id`),
     anomalies: db.prepare('SELECT * FROM anomalies WHERE result_id = ? ORDER BY id'),
     anomaly: db.prepare('SELECT * FROM anomalies WHERE id = ?'),
-    byFingerprint: db.prepare('SELECT id FROM anomalies WHERE fingerprint = ?'),
+    byFingerprint: db.prepare('SELECT id, status FROM anomalies WHERE fingerprint = ?'),
+    undecided: db.prepare("SELECT id, fingerprint FROM anomalies WHERE result_id = ? AND status = 'PENDING'"),
+    deleteAnomaly: db.prepare('DELETE FROM anomalies WHERE id = ?'),
     maxAnomaly: db.prepare("SELECT COALESCE(MAX(CAST(SUBSTR(id, 6) AS INTEGER)), 0) AS n FROM anomalies"),
     insertAnomaly: db.prepare(`INSERT INTO anomalies (id, result_id, fingerprint, type, severity, status, description,
       validation_rule, explanation, affected_records, highlighted_fields, original_data, correction_action,
@@ -142,7 +144,10 @@ export function createDataDetectiveService(db, { now = () => new Date() } = {}) 
     const c = finding.correction;
     const existing = q.byFingerprint.get(fingerprint);
     if (existing) {
-      // Known anomaly: evidence refreshed, id, status and detection date kept.
+      // A decided anomaly is frozen: what was accepted (e.g. "1 h 35") must not
+      // change silently when new sessions move a median.
+      if (FINAL_STATUSES.has(existing.status)) return;
+      // Still open: evidence refreshed, id, status and detection date kept.
       q.refreshAnomaly.run(finding.severity, finding.description, finding.validationRule, finding.explanation,
         json(finding.highlightedFields), json(finding.originalData), c.action, c.description, json(c.effect), existing.id);
       return;
@@ -178,7 +183,13 @@ export function createDataDetectiveService(db, { now = () => new Date() } = {}) 
       transaction(db, () => {
         for (const result of results) {
           const spot = { latitude: result.latitude, longitude: result.longitude };
-          for (const finding of detectAnomalies(sessionsFor(result), { spot })) upsertAnomaly(result.id, finding, detectedAt);
+          const findings = detectAnomalies(sessionsFor(result), { spot });
+          for (const finding of findings) upsertAnomaly(result.id, finding, detectedAt);
+          // A finding can be replaced (a session entered a third time turns the
+          // duplicate A+B into A+B+C): the old one is removed if nobody has
+          // decided on it yet (no history to keep), so it is not counted twice.
+          const current = new Set(findings.map((f) => `${result.id}:${f.fingerprint}`));
+          for (const old of q.undecided.all(result.id)) if (!current.has(old.fingerprint)) q.deleteAnomaly.run(old.id);
         }
       });
     },

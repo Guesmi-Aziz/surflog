@@ -8,7 +8,10 @@
  *   up as soon as there is network).
  * - /assets/* (hashed by Vite), icons: cache first, they never change.
  */
-const VERSION = 'surflog-v2';
+// Replaced at build time by a fingerprint of the built files (vite.config.js):
+// every deployment changes sw.js, so the browser installs the new worker and
+// `activate` deletes the previous cache. Nothing piles up between releases.
+const VERSION = 'surflog-__BUILD__';
 const SHELL = '/';
 const STATIC = /^\/(assets\/|icons\/|favicon\.svg$|manifest\.webmanifest$)/;
 

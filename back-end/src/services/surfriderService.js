@@ -23,9 +23,14 @@ function countCodes(list, rows, pick) {
   return list.map((x) => ({ code: x.code, label: x.label, count: counts.get(x.code) })).filter((x) => x.count > 0).sort((a, b) => b.count - a.count);
 }
 
-/** One CSV cell: ; separated (French spreadsheets), quoted when needed. */
+/**
+ * One CSV cell: ; separated (French spreadsheets), quoted when needed. Free
+ * text starting like a formula (=, +, -, @) is prefixed with ' so a
+ * spreadsheet shows it instead of running it (CSV injection).
+ */
 const cell = (v) => {
-  const s = v == null ? '' : String(v);
+  const raw = v == null ? '' : String(v);
+  const s = typeof v === 'string' && /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
   return /[;"\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 };
 

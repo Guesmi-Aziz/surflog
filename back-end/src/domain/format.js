@@ -13,5 +13,5 @@ export const frDate = (iso) => (iso ? iso.split('-').reverse().join('/') : iso);
 export const frTime = (hhmm) => (hhmm ? hhmm.replace(':', 'h') : hhmm);
 
 const PARIS = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
-/** "2026-11-13T12:35:00Z" → "13/11 13:35" (Paris time). */
+/** "2026-11-13T12:35:00Z" → "13/11 à 13h35" (Paris time). */
 export const frReceived = (iso) => PARIS.format(new Date(iso)).replace(' ', ' à ').replace(':', 'h');

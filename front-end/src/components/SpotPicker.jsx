@@ -47,18 +47,19 @@ export function SpotPicker({ onPick, onCancel }) {
   useEffect(() => {
     const q = query.trim();
     if (q.length < 2) return undefined;
+    let current = true; // an older, slower answer must not replace a newer one
     const timer = setTimeout(async () => {
       setStatus('searching');
       try {
-        setResults((await api.searchSpots(q)).spots);
-        setMessage(null);
+        const { spots } = await api.searchSpots(q);
+        if (current) { setResults(spots); setMessage(null); }
       } catch (e) {
-        setMessage(e.message);
+        if (current) setMessage(e.message);
       } finally {
-        setStatus('idle');
+        if (current) setStatus('idle');
       }
     }, 250);
-    return () => clearTimeout(timer);
+    return () => { current = false; clearTimeout(timer); };
   }, [query]);
 
   return (

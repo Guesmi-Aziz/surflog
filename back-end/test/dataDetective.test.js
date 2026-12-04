@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { makeApp, SPOT, withServer } from './helpers.js';
+import { createSurfriderService } from '../src/services/surfriderService.js';
 
 const RESULT = 'EXPO-CDB-2026-11';
 const DD = '/data-detective';
@@ -138,4 +139,39 @@ test('a session at a spot no result covers does not run the checks', async () =>
     await api.post('/sessions', { ...s, spotId: SPOT, clientId: 'c' });
     assert.equal(checks, 1, 'checked when it belongs to the result');
   });
+});
+
+test('a decided anomaly is frozen: new sessions cannot change an accepted correction', async () => {
+  await withServer(demoApp().app, async (api) => {
+    await api.post(`${DD}/anomalies/ANOM-002/decision`, { decision: 'ACCEPT', reason: 'Durée habituelle de lea.b' });
+    const before = (await api.get(`${DD}/anomalies/ANOM-002`)).body;
+    const value = (await api.get(`${DD}/results/${RESULT}`)).body.result.currentValue;
+    // lea.b logs three long (but plausible) sessions: her median moves.
+    for (const [i, date] of ['2026-11-26', '2026-11-28', '2026-11-29'].entries()) {
+      await api.post('/sessions', { waterman: 'lea.b', spotId: SPOT, date, startTime: '13:00', endTime: '16:30', clientId: `long-${i}` });
+    }
+    const after = (await api.get(`${DD}/anomalies/ANOM-002`)).body;
+    assert.equal(after.proposedCorrection.description, before.proposedCorrection.description);
+    assert.equal(after.originalData.referenceMinutes, 95);
+    const now = (await api.get(`${DD}/results/${RESULT}`)).body.result;
+    assert.equal(now.currentValue - value, 3 * 210, 'only the new sessions are added');
+  });
+});
+
+test('a session entered a third time replaces the open duplicate instead of adding one', async () => {
+  await withServer(demoApp().app, async (api) => {
+    await api.post('/sessions', { waterman: 'inaki.z', spotId: SPOT, date: '2026-11-13', startTime: '09:50', endTime: '11:00', clientId: 'third' });
+    const { anomalies } = (await api.get(`${DD}/results/${RESULT}/anomalies`)).body;
+    const dups = anomalies.filter((a) => a.type === 'DUPLICATE');
+    assert.equal(dups.length, 1);
+    assert.equal(dups[0].affectedRecords.length, 3);
+    assert.equal((await api.get(`${DD}/results/${RESULT}`)).body.statistics.pending, 2);
+  });
+});
+
+test('CSV export neutralises formulas typed in free text', () => {
+  const { toCsv } = createSurfriderService(null, null);
+  const csv = toCsv([{ produits_autre: '=HYPERLINK("http://x";"clic")', note: '+33 6', air_c: -2, ville: 'Biarritz' }]);
+  const [, row] = csv.replace('\uFEFF', '').trim().split('\r\n');
+  assert.equal(row, `"'=HYPERLINK(""http://x"";""clic"")";'+33 6;-2;Biarritz`);
 });

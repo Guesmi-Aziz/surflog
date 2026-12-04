@@ -24,5 +24,16 @@ export function minutesBetween(start, end) {
 export const toHHMM = (minutes) =>
   minutes == null ? null : `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
 
+/** "7:05" → "07:05" (one stored format, so times sort correctly); null if invalid. */
+export const normalizeHHMM = (value) => {
+  const m = parseHHMM(value);
+  return m === null ? null : toHHMM(m);
+};
+
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
-export const isIsoDate = (v) => typeof v === 'string' && DATE.test(v) && !Number.isNaN(Date.parse(v));
+/** A real calendar date: "2026-02-31" or "2026-02-29" (not a leap year) are refused. */
+export const isIsoDate = (v) => {
+  if (typeof v !== 'string' || !DATE.test(v)) return false;
+  const d = new Date(`${v}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === v;
+};
