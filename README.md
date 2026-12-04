@@ -32,6 +32,18 @@ Espace Surfrider : http://localhost:5173/surfrider (lien aussi depuis « Mes ses
 `npm run seed` (dans `back-end`) remet la démo à zéro. Pour voir « Mes stats » remplies, prendre
 le pseudo d'un surfeur de la démo (par exemple `lea.b` ou `inaki.z`).
 
+## Déploiement (Vercel)
+
+`vercel.json` construit le front-end (fichiers statiques) et sert toute l'API Express comme une
+seule fonction (`api/index.js`). Vercel n'a pas de disque persistant : la base SQLite est en
+mémoire, chargée au démarrage de chaque instance (spots officiels et démo, environ 0,1 s). Les
+sessions envoyées vivent aussi longtemps que l'instance : suffisant pour une démonstration, une
+vraie mise en production demanderait une base hébergée.
+
+Sur vercel.com : *Add New → Project*, importer le dépôt GitHub, garder le dossier racine `./`
+et le préréglage *Other* (tout est dans `vercel.json`), puis *Deploy*. Vérifier ensuite
+`/api/health`.
+
 ## Défi « Data Detective » (BGH Experts & Conseils)
 
 Le contrôle porte sur un résultat déjà affiché dans le tableau de bord Surfrider : le **temps
