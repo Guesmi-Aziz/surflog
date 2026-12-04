@@ -66,7 +66,7 @@ Règles :
 | GET | `/reference` | Listes : activités, produits, fréquentation, pollution, symptômes |
 | GET | `/spots?near=lat,lon` / `?q=` / `?department=` | `limit` ≤ 100 ; jamais la liste complète d'un coup |
 | GET | `/spots/:id` | Détail + classement officiel |
-| GET | `/spots/:id/conditions` | `current`, `hourly` (J → J+2), `tides.upcoming`, `stale`, `fetchedAt` |
+| GET | `/spots/:id/conditions` | `current`, `hourly` (J → J+2), `tides.upcoming`, `rainLast24h` (mm), `stale`, `fetchedAt` |
 | GET | `/sessions?waterman=` | Historique (ou dernières sessions reçues), sans les symptômes |
 | GET | `/sessions/:id` | Sans les symptômes |
 | POST | `/sessions` | `201` si créée, `200` si déjà reçue (même `clientId`) |

@@ -14,6 +14,15 @@ Variables (facultatives) : `VITE_API_URL` (défaut `/api`), `API_PROXY_TARGET` (
 
 ## Parcours
 
+0. **Conditions** (avant la session) :
+   - vagues, période et direction de la houle, vent et rafales, température de l'eau et de l'air ;
+   - prochaines pleines et basses mers ;
+   - graphique des 24 prochaines heures : vagues et marée dans deux graphiques qui partagent l'axe
+     des heures, avec un détail de l'heure au toucher, au survol ou au clavier, et un tableau pour
+     l'accessibilité ;
+   - alerte après de fortes pluies (≥ 5 mm en 24 h) ;
+   - classement officiel de l'eau, en rappelant qu'il ne repose que sur l'été ;
+   - hors ligne, les dernières prévisions gardées sur le téléphone sont affichées avec leur date.
 1. **Premier lancement** : un pseudo, jamais de nom réel.
 2. **Session** :
    - le spot est choisi par GPS (spots les plus proches) ou par recherche, puis mémorisé ;

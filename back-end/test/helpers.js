@@ -35,7 +35,7 @@ export function fakeOpenMeteo({ fail = false } = {}) {
           wind_speed_10m: series(() => 9),
           wind_direction_10m: series(() => 120),
           wind_gusts_10m: series(() => 20),
-          precipitation: series(() => 0),
+          precipitation: series((i) => (i >= 20 && i < 26 ? 1.5 : 0)),
           weather_code: series(() => 3),
         };
     return { ok: true, status: 200, json: async () => ({ ...base, hourly }) };

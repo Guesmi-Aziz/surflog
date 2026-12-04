@@ -1,7 +1,8 @@
 import { BrowserRouter, NavLink, Outlet, Route, Routes } from 'react-router-dom';
-import { ListChecks, Waves } from 'lucide-react';
+import { ListChecks, Waves, Wind } from 'lucide-react';
 import SessionPage from './pages/SessionPage.jsx';
 import HistoryPage from './pages/HistoryPage.jsx';
+import ConditionsPage from './pages/ConditionsPage.jsx';
 import { useOutbox } from './lib/outbox.js';
 import { useStored } from './lib/storage.js';
 
@@ -15,6 +16,10 @@ function Layout() {
         <Outlet />
       </main>
       <nav className="tabbar" aria-label="Navigation principale">
+        <NavLink to="/conditions" className="tabbar__item">
+          <Wind size={22} aria-hidden="true" />
+          <span>Conditions</span>
+        </NavLink>
         <NavLink to="/" end className="tabbar__item">
           <Waves size={22} aria-hidden="true" />
           <span>{live ? 'À l’eau' : 'Session'}</span>
@@ -36,6 +41,7 @@ export default function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<SessionPage />} />
+          <Route path="conditions" element={<ConditionsPage />} />
           <Route path="sessions" element={<HistoryPage />} />
           <Route path="*" element={<SessionPage />} />
         </Route>

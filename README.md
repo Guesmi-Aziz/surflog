@@ -10,7 +10,7 @@ surveillance des eaux littorales toute l'année.
 |---|---|---|
 | 1 | Modèle de données (fiche Surfrider), spots nationaux, conditions en direct avec cache | ✅ backend |
 | 2 | Parcours « Session » mobile : chrono début/fin, saisie rapide (fréquentation, produits, pollution), hors ligne | ✅ |
-| 3 | Page « Avant la session » : conditions en direct, marées, qualité officielle des eaux | ⏳ |
+| 3 | Page « Avant la session » : conditions en direct, marées, qualité officielle des eaux | ✅ |
 | 4 | « Mes stats » du surfeur (motivation, façon Strava) | ⏳ |
 | 5 | Tableau de bord Surfrider : filtres, graphiques, export CSV/JSON | ⏳ |
 | 6 | PWA et hors ligne, passe GreenSkill, README | ⏳ |

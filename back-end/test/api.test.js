@@ -61,6 +61,7 @@ test('conditions: live call, current hour, tides, then served from cache', async
     assert.equal(first.body.localTime, '2026-12-04T10:00');
     assert.equal(first.body.current.time, '2026-12-04T10:00');
     assert.equal(first.body.current.windSpeed, 9);
+    assert.equal(first.body.rainLast24h, 9); // 6 h × 1.5 mm, all within the last 24 h
     assert.ok(first.body.hourly.every((h) => h.time >= '2026-12-04'), 'no past day in the response');
     assert.ok(first.body.tides.upcoming.length >= 4);
     assert.ok(first.body.tides.upcoming.every((t) => t.time >= '2026-12-04T10:00'));

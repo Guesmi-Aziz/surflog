@@ -133,6 +133,9 @@ export function createConditionsService(db, { fetch = globalThis.fetch, now = ()
       const today = hour.slice(0, 10);
       const hourly = payload.hourly.filter((h) => h.time >= today);
       const levels = hourly.map((h) => h.seaLevel).filter((v) => v != null);
+      // Rain washes run-off and overflows into the sea: the last 24 h matter before going in.
+      const lastDay = payload.hourly.filter((h) => h.time <= hour).slice(-24);
+      const rain = lastDay.filter((h) => h.precipitation != null);
       return {
         spotId: spot.id,
         fetchedAt,
@@ -140,6 +143,7 @@ export function createConditionsService(db, { fetch = globalThis.fetch, now = ()
         localTime: hour,
         timezone: payload.timezone,
         current: payload.hourly.find((h) => h.time === hour) ?? null,
+        rainLast24h: rain.length ? Math.round(rain.reduce((sum, h) => sum + h.precipitation, 0) * 10) / 10 : null,
         tides: {
           upcoming: tideExtremes(payload.hourly).filter((t) => t.time >= hour).slice(0, 6),
           rangeM: levels.length ? Math.round((Math.max(...levels) - Math.min(...levels)) * 100) / 100 : null,
