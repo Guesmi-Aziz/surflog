@@ -10,9 +10,18 @@ import { useOutbox } from './lib/outbox.js';
 import { useStored } from './lib/storage.js';
 
 // The Surfrider space is for analysts on a computer: surfers never download it.
-const DashboardPage = lazy(() => import('./pages/surfrider/DashboardPage.jsx'));
-const VerificationPage = lazy(() => import('./pages/surfrider/VerificationPage.jsx'));
-const AnomalyPage = lazy(() => import('./pages/surfrider/AnomalyPage.jsx'));
+// If the page can't be loaded (offline, or a new version was deployed), say so
+// instead of letting the failed import blank the whole app.
+const page = (load) => lazy(() => load().catch(() => ({
+  default: () => (
+    <p className="note note--bad" role="alert">
+      Pas de connexion : l’espace Surfrider n’a pas pu être chargé. Rechargez la page une fois en ligne.
+    </p>
+  ),
+})));
+const DashboardPage = page(() => import('./pages/surfrider/DashboardPage.jsx'));
+const VerificationPage = page(() => import('./pages/surfrider/VerificationPage.jsx'));
+const AnomalyPage = page(() => import('./pages/surfrider/AnomalyPage.jsx'));
 
 const Lazy = ({ children }) => <Suspense fallback={<p className="note">Chargement…</p>}>{children}</Suspense>;
 
