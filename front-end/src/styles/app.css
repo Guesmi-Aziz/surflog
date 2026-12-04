@@ -533,3 +533,25 @@ h1, h2, p { margin: 0; }
 .give__list strong { color: var(--kelp); }
 .checks { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.4rem; font-size: var(--t-small); }
 .stats .bars__track { background: var(--paper); }
+
+/* Home: what the sessions are for */
+.sr-card {
+  display: grid; grid-template-columns: auto 1fr; gap: 0.35rem 0.75rem; align-items: start;
+  margin-top: 1.5rem; padding: 1.1rem 1.2rem; background: var(--paper); border-radius: 1rem;
+  border-left: 4px solid var(--buoy);
+}
+.sr-card__icon { color: var(--ink); align-self: center; }
+.sr-card__title { font: 700 1.3rem/1.1 var(--font-display); margin: 0; align-self: center; }
+.sr-card__text { grid-column: 1 / -1; margin: 0.2rem 0 0; font-size: var(--t-small); color: var(--ink-soft); }
+.sr-card__text strong { color: var(--ink); }
+.sr-card__cta { grid-column: 1 / -1; justify-self: start; margin-top: 0.4rem; }
+.onboarding__more { display: block; text-align: center; margin-top: 1rem; font-size: var(--t-small); }
+
+/* Surfrider dashboard: what this page is */
+.sr-intro { display: flex; flex-direction: column; gap: 0.6rem; max-width: 62rem; }
+.sr-intro__title { font: 900 clamp(2rem, 5vw, 2.75rem)/1 var(--font-display); margin: 0; }
+.sr-intro__text { margin: 0; font-size: var(--t-lead); color: var(--ink-soft); max-width: 60ch; }
+.sr-intro__steps { margin: 0.2rem 0 0; padding-left: 1.3rem; display: grid; gap: 0.25rem; }
+.sr-intro__demo { margin: 0.3rem 0 0; font-size: var(--t-small); color: var(--warn); background: var(--warn-wash); padding: 0.5rem 0.8rem; border-radius: var(--radius-field); align-self: start; }
+.greeting__more { font-size: var(--t-small); align-self: flex-start; }
+#sr-card-title { scroll-margin-top: 1.5rem; }

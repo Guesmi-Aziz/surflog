@@ -9,6 +9,7 @@ import { Buoy } from '../components/Buoy.jsx';
 import { Chips, Section } from '../components/Controls.jsx';
 import { Quality, SpotPicker } from '../components/SpotPicker.jsx';
 import { SessionForm } from './SessionForm.jsx';
+import { SurfriderCard } from '../components/SurfriderCard.jsx';
 
 function Onboarding({ onDone }) {
   const [name, setName] = useState('');
@@ -25,6 +26,7 @@ function Onboarding({ onDone }) {
         <span className="field__help">Pas de nom réel : vos sessions sont publiées sous ce pseudo.</span>
       </label>
       <button type="submit" className="btn btn--primary btn--block" disabled={!name.trim()}>Commencer</button>
+      <Link className="link onboarding__more" to="/surfrider">Voir d’abord ce que Surfrider fait des données</Link>
     </form>
   );
 }
@@ -160,6 +162,7 @@ export default function SessionPage() {
       <header className="greeting">
         <h1 className="display">Prêt·e, {profile.waterman} ?</h1>
         <p className="lede">{longDate(localDate(new Date()))}</p>
+        <a className="link greeting__more" href="#sr-card-title">À quoi servent vos sessions ?</a>
       </header>
 
       <Section title="Spot">
@@ -189,6 +192,8 @@ export default function SessionPage() {
       <button type="button" className="btn btn--ghost btn--block" onClick={manual} disabled={!spot}>
         <PenLine size={18} aria-hidden="true" /> Saisir une session déjà faite
       </button>
+
+      <SurfriderCard />
     </div>
   );
 }

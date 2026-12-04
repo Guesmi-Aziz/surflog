@@ -161,7 +161,7 @@ pre {{ font-family: 'DejaVu Sans Mono', monospace; font-size: 7.9pt; background:
   <div class="meta">
     <div><b>Essayer l’application</b>{access}</div>
     <div><b>Code source</b><a href="{REPO}">{REPO.replace('https://', '')}</a></div>
-    <div><b>Démo</b>Pseudo <code style="background:#2a5266;color:white">lea.b</code> pour voir des stats remplies ; espace Surfrider : <code style="background:#2a5266;color:white">/surfrider</code></div>
+    <div><b>Démo</b>Pseudo <code style="background:#2a5266;color:white">lea.b</code> pour voir des stats remplies ; espace Surfrider : <code style="background:#2a5266;color:white">/surfrider</code>. Les sessions et décisions ajoutées en ligne sont réinitialisées régulièrement ; les données de démo restent identiques.</div>
   </div>
 </section>
 
@@ -212,7 +212,8 @@ pre {{ font-family: 'DejaVu Sans Mono', monospace; font-size: 7.9pt; background:
 
 <section class="page">
   <h2>Ce que Surfrider reçoit</h2>
-  <p class="lede">Un espace sur ordinateur, ouvert depuis « Mes sessions » ou à l’adresse <code>/surfrider</code>.
+  <p class="lede">Un espace sur ordinateur, ouvert depuis l’accueil de l’application (« À quoi servent vos sessions »)
+  ou à l’adresse <code>/surfrider</code>. Il commence par expliquer ce qu’il montre et pourquoi.
   L’exemple porte sur la Côte des Basques (Biarritz) en novembre 2026 : 65 sessions, 101 h 52 passées dans l’eau,
   alors qu’aucune analyse officielle de l’eau n’est faite hors de l’été.</p>
   {screen('08-tableau-de-bord', '<b>Tableau de bord.</b> Le temps d’exposition cumulé, son état de vérification, le détail jour par jour, puis la pollution vue dans l’eau (23 sessions sur 65), la santé après la session (49 réponses, 4 avec symptômes), les produits et la fréquentation.')}

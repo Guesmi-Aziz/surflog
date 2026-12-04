@@ -20,15 +20,31 @@ export default function DashboardPage() {
 
   return (
     <div className="sr-page">
+      <header className="sr-intro">
+        <h1 className="sr-intro__title">Ce que deviennent les sessions des surfeur·euse·s</h1>
+        <p className="sr-intro__text">
+          La qualité de l’eau n’est contrôlée que l’été. Le reste de l’année, des surfeurs sont dans l’eau sans que
+          personne ne l’analyse. Cet espace, conçu pour Surfrider, rassemble leurs sessions pour le montrer.
+        </p>
+        <ol className="sr-intro__steps">
+          <li><strong>Le chiffre clé</strong> : le temps passé dans l’eau hors saison, sur un spot et un mois.</li>
+          <li><strong>Peut-on lui faire confiance ?</strong> Chaque chiffre se vérifie jusqu’aux sessions d’origine.</li>
+          <li><strong>Ce qui a été vu dans l’eau</strong> : pollution, santé, produits, fréquentation, et l’export.</li>
+        </ol>
+        <p className="sr-intro__demo">
+          Démonstration : les sessions et décisions ajoutées en ligne sont réinitialisées régulièrement.
+          Les données de démo, elles, restent identiques.
+        </p>
+      </header>
       <ErrorNote error={overview.error} onRetry={overview.reload} />
 
       {r && (
         <section className="headline" aria-labelledby="headline-title">
           <div className="headline__text">
             <p className="headline__where">{r.spotLabel}, {r.commune}. Du {day(r.periodStart)} au {day(r.periodEnd)}.</p>
-            <h1 id="headline-title" className="headline__value">
+            <h2 id="headline-title" className="headline__value">
               {hours(r.currentValue)} <span>dans l’eau</span>
-            </h1>
+            </h2>
             <p className="headline__label">
               {r.name} des surfeur·euse·s, en {i?.sessions ?? stats.totalRecords} sessions retenues. Aucune analyse officielle de l’eau sur cette
               période : la surveillance ne couvre que l’été.

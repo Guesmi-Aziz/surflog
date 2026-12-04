@@ -110,6 +110,7 @@ export default function HistoryPage() {
           </p>
         )}
         <Link className="link" to="/surfrider">Ce que Surfrider fait de vos données</Link>
+        <p className="note">Démonstration : les sessions envoyées sur ce site sont réinitialisées régulièrement.</p>
       </header>
 
       {outbox.length > 0 && (

@@ -10,7 +10,7 @@ export function SurfriderLayout() {
       <a className="skip" href="#sr-main">Aller au contenu</a>
       <header className="sr__bar">
         <div className="sr__bar-inner">
-          <Link to="/" className="sr__back"><ArrowLeft size={16} aria-hidden="true" /> Application surfeur</Link>
+          <Link to="/" className="sr__back"><ArrowLeft size={16} aria-hidden="true" /> Retour à l’application</Link>
           <p className="sr__brand">SurfLog <span>pour Surfrider</span></p>
           <nav className="sr__nav" aria-label="Espace Surfrider">
             <NavLink to="/surfrider" end>Tableau de bord</NavLink>
