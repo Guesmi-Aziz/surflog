@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../../lib/api.js';
 import { useAsync } from '../../lib/useAsync.js';
-import { DECISIONS, hours, received, RESULT_ID, SEVERITY, STATUS, TYPE } from '../../lib/detective.js';
+import { DECISIONS, hours, SYSTEM_DECISIONS, received, RESULT_ID, SEVERITY, STATUS, TYPE } from '../../lib/detective.js';
 import { ErrorNote, highlightsFrom, Panel, SessionsTable, StatusBadge } from '../../components/surfrider/Parts.jsx';
 
 /** Readout of the verified figure: initial value always visible next to the current one. */
@@ -38,7 +38,7 @@ export function HistoryTable({ history, anomalyLink = true }) {
             <tr key={h.id}>
               <td>{received(h.createdAt)}</td>
               <td>{anomalyLink ? <Link className="link" to={`/surfrider/anomalies/${h.anomalyId}`}>{h.anomalyId}</Link> : h.anomalyId}</td>
-              <td>{DECISIONS[h.decision]?.done ?? h.decision}</td>
+              <td>{DECISIONS[h.decision]?.done ?? SYSTEM_DECISIONS[h.decision] ?? h.decision}</td>
               <td className="nowrap">{STATUS[h.previousStatus]?.label} → <strong>{STATUS[h.newStatus]?.label}</strong></td>
               <td className="reason">{h.reason}</td>
               <td>{h.user}</td>

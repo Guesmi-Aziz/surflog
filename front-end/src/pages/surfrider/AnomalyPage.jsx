@@ -79,6 +79,9 @@ function Decision({ anomaly, onDone }) {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState(null);
 
+  if (anomaly.status === 'SUPERSEDED') {
+    return <p className="note">Plus de décision à prendre ici : de nouvelles sessions ont remplacé cette anomalie par une plus récente, nommée dans l’historique ci-dessous.</p>;
+  }
   if (FINAL.has(anomaly.status)) {
     return <p className="note">Décision prise : <strong>{STATUS[anomaly.status].label}</strong>. Elle reste consultable dans l’historique ci-dessous.</p>;
   }

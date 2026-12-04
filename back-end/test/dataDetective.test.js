@@ -166,6 +166,33 @@ test('a session entered a third time replaces the open duplicate instead of addi
     assert.equal(dups.length, 1);
     assert.equal(dups[0].affectedRecords.length, 3);
     assert.equal((await api.get(`${DD}/results/${RESULT}`)).body.statistics.pending, 2);
+
+    // A fourth copy: replaced again, and new ids never collide with old ones.
+    const fourth = await api.post('/sessions', { waterman: 'inaki.z', spotId: SPOT, date: '2026-11-13', startTime: '09:45', endTime: '11:00', clientId: 'fourth' });
+    assert.equal(fourth.status, 201);
+    const again = (await api.get(`${DD}/results/${RESULT}/anomalies`)).body.anomalies.filter((a) => a.type === 'DUPLICATE');
+    assert.equal(again.length, 1);
+    assert.equal(again[0].affectedRecords.length, 4);
+  });
+});
+
+test('a duplicate left to verify, then replaced, is closed as SUPERSEDED with a history line', async () => {
+  await withServer(demoApp().app, async (api) => {
+    await api.post(`${DD}/anomalies/ANOM-001/decision`, { decision: 'REVIEW', reason: 'À confirmer avec inaki.z' });
+    await api.post('/sessions', { waterman: 'inaki.z', spotId: SPOT, date: '2026-11-13', startTime: '09:50', endTime: '11:00', clientId: 'third' });
+    const old = (await api.get(`${DD}/anomalies/ANOM-001`)).body;
+    assert.equal(old.status, 'SUPERSEDED');
+    const { anomalies } = (await api.get(`${DD}/results/${RESULT}/anomalies`)).body;
+    const open = anomalies.filter((a) => a.type === 'DUPLICATE' && a.status !== 'SUPERSEDED');
+    assert.equal(open.length, 1, 'only the new, wider duplicate is still open');
+    assert.equal((await api.get(`${DD}/results/${RESULT}`)).body.statistics.pending, 2);
+    const [last] = (await api.get(`${DD}/results/${RESULT}/history`)).body.history;
+    assert.equal(last.anomalyId, 'ANOM-001');
+    assert.equal(last.decision, 'SUPERSEDE');
+    assert.equal(last.previousStatus, 'NEEDS_REVIEW');
+    assert.match(last.reason, new RegExp(`Remplacée par ${open[0].id}`));
+    // Final: nobody can decide on it any more.
+    assert.equal((await api.post(`${DD}/anomalies/ANOM-001/decision`, { decision: 'ACCEPT', reason: 'x' })).status, 409);
   });
 });
 

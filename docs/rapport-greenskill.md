@@ -51,8 +51,9 @@ chargé ». Vérifié serveur coupé.
 **6. Cache du service worker.**
 Avant : `const VERSION = 'surflog-v2'`, à changer à la main.
 Après : `const VERSION = 'surflog-__BUILD__'`, remplacé au build par une empreinte des noms des
-fichiers générés (qui contiennent leur hash). Vérifié : deux builds identiques donnent la même
-empreinte, une modification du CSS en donne une autre.
+fichiers générés (qui contiennent leur hash) et du contenu de `public/` (icônes, manifeste, mis
+en cache eux aussi). Vérifié : deux builds identiques donnent la même empreinte ; une
+modification du CSS ou du manifeste en donne une autre.
 
 ## Suggestions non appliquées
 
@@ -65,7 +66,7 @@ empreinte, une modification du CSS en donne une autre.
 
 ## Vérification
 
-- `npm test` (back-end) : 27/27 au moment de la passe GreenSkill (31/31 après l’audit qui a suivi), dont 3 nouveaux tests :
+- `npm test` (back-end) : 27/27 au moment de la passe GreenSkill (32/32 après l’audit qui a suivi), dont 3 nouveaux tests :
   - en-tête `Cache-Control` ;
   - `no-cache` pour les données périmées ;
   - aucun contrôle Data Detective pour une session hors périmètre. Ce test échoue sur l'ancien

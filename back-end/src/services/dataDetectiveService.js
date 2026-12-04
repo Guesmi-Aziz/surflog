@@ -11,7 +11,10 @@ import { detectAnomalies } from '../domain/rules.js';
 import { humanDuration } from '../domain/format.js';
 import { badRequest, HttpError, notFound } from '../errors.js';
 
-const FINAL_STATUSES = new Set(['ACCEPTED', 'REJECTED']);
+// SUPERSEDED: replaced by a newer finding on the same sessions (set by the
+// system, never by a user); kept, with its history, but never applied.
+const FINAL_STATUSES = new Set(['ACCEPTED', 'REJECTED', 'SUPERSEDED']);
+const SYSTEM_USER = 'SurfLog (contrôle automatique)';
 const DECISION_TO_STATUS = { ACCEPT: 'ACCEPTED', REVIEW: 'NEEDS_REVIEW', REJECT: 'REJECTED' };
 const MAX_REASON_LENGTH = 2000;
 const conflict = (message) => new HttpError(409, message);
@@ -109,7 +112,8 @@ export function createDataDetectiveService(db, { now = () => new Date() } = {}) 
     anomalies: db.prepare('SELECT * FROM anomalies WHERE result_id = ? ORDER BY id'),
     anomaly: db.prepare('SELECT * FROM anomalies WHERE id = ?'),
     byFingerprint: db.prepare('SELECT id, status FROM anomalies WHERE fingerprint = ?'),
-    undecided: db.prepare("SELECT id, fingerprint FROM anomalies WHERE result_id = ? AND status = 'PENDING'"),
+    open: db.prepare("SELECT id, fingerprint, status, affected_records FROM anomalies WHERE result_id = ? AND status IN ('PENDING', 'NEEDS_REVIEW')"),
+    decisionsOf: db.prepare('SELECT COUNT(*) AS n FROM decisions WHERE anomaly_id = ?'),
     deleteAnomaly: db.prepare('DELETE FROM anomalies WHERE id = ?'),
     maxAnomaly: db.prepare("SELECT COALESCE(MAX(CAST(SUBSTR(id, 6) AS INTEGER)), 0) AS n FROM anomalies"),
     insertAnomaly: db.prepare(`INSERT INTO anomalies (id, result_id, fingerprint, type, severity, status, description,
@@ -158,6 +162,33 @@ export function createDataDetectiveService(db, { now = () => new Date() } = {}) 
       c.action, c.description, json(c.effect), detectedAt);
   }
 
+  /**
+   * A finding can be replaced: a session entered a third time turns the
+   * duplicate A+B into A+B+C. The open anomaly that is no longer detected must
+   * not be counted twice. Without any decision it is removed (no history to
+   * keep); after a "leave to verify" it is closed as SUPERSEDED, with a history
+   * line naming the anomaly that replaces it.
+   */
+  function retireReplaced(resultId, findings, at) {
+    const current = new Set(findings.map((f) => `${resultId}:${f.fingerprint}`));
+    for (const old of q.open.all(resultId)) {
+      if (current.has(old.fingerprint)) continue;
+      if (q.decisionsOf.get(old.id).n === 0) {
+        q.deleteAnomaly.run(old.id);
+        continue;
+      }
+      const records = JSON.parse(old.affected_records);
+      const by = findings.find((f) => records.every((id) => f.affectedRecords.includes(id)));
+      const byId = by && q.byFingerprint.get(`${resultId}:${by.fingerprint}`)?.id;
+      const reason = byId
+        ? `Remplacée par ${byId}, qui porte sur les mêmes sessions et de nouvelles données (${by.affectedRecords.join(', ')}).`
+        : 'Plus détectée : les données qui la déclenchaient ont changé.';
+      q.setStatus.run('SUPERSEDED', old.id);
+      q.insertDecision.run(`HIST-${String(q.nextDecision.get().n).padStart(3, '0')}`, old.id, resultId, 'SUPERSEDE',
+        old.status, 'SUPERSEDED', reason, SYSTEM_USER, at);
+    }
+  }
+
   /** Effect of every accepted correction, per result. */
   function acceptedEffect(anomalies) {
     return mergeEffects(anomalies.filter((a) => a.status === 'ACCEPTED').map((a) => a.effect));
@@ -185,11 +216,7 @@ export function createDataDetectiveService(db, { now = () => new Date() } = {}) 
           const spot = { latitude: result.latitude, longitude: result.longitude };
           const findings = detectAnomalies(sessionsFor(result), { spot });
           for (const finding of findings) upsertAnomaly(result.id, finding, detectedAt);
-          // A finding can be replaced (a session entered a third time turns the
-          // duplicate A+B into A+B+C): the old one is removed if nobody has
-          // decided on it yet (no history to keep), so it is not counted twice.
-          const current = new Set(findings.map((f) => `${result.id}:${f.fingerprint}`));
-          for (const old of q.undecided.all(result.id)) if (!current.has(old.fingerprint)) q.deleteAnomaly.run(old.id);
+          retireReplaced(result.id, findings, detectedAt);
         }
       });
     },

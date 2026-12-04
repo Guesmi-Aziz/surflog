@@ -47,7 +47,7 @@ export function createSurfriderService(db, detective) {
         const override = a.effect.overrides[id];
         let status;
         if (a.status === 'ACCEPTED') status = excluded ? 'exclue' : override !== undefined ? 'corrigée' : 'fiable';
-        else if (a.status === 'REJECTED') status = 'fiable';
+        else if (a.status === 'REJECTED' || a.status === 'SUPERSEDED') status = 'fiable';
         else if (excluded || override !== undefined) status = 'à vérifier';
         else continue; // the session kept by a duplicate correction is not in doubt
         const previous = bySession.get(id);

@@ -11,7 +11,7 @@ export function createStatsService(db, { sessions, now }) {
   function checks() {
     const out = {};
     for (const a of anomalies.all()) {
-      if (a.status === 'REJECTED') continue;
+      if (a.status === 'REJECTED' || a.status === 'SUPERSEDED') continue;
       const effect = JSON.parse(a.correction_effect);
       const base = { anomalyId: a.id, status: a.status, description: a.correction_description };
       for (const id of effect.exclude ?? []) out[id] = { ...base, kind: 'excluded', minutes: 0 };

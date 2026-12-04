@@ -6,8 +6,9 @@ export const STATUS = {
   NEEDS_REVIEW: { label: 'À vérifier', tone: 'warn' },
   ACCEPTED: { label: 'Correction acceptée', tone: 'good' },
   REJECTED: { label: 'Pas une erreur', tone: 'muted' },
+  SUPERSEDED: { label: 'Remplacée', tone: 'muted' },
 };
-export const FINAL = new Set(['ACCEPTED', 'REJECTED']);
+export const FINAL = new Set(['ACCEPTED', 'REJECTED', 'SUPERSEDED']);
 
 export const TYPE = {
   DUPLICATE: 'Doublon',
@@ -21,6 +22,8 @@ export const DECISIONS = {
   REVIEW: { label: 'Laisser à vérifier', done: 'Laissée à vérifier' },
   REJECT: { label: 'Ce n’est pas une erreur', done: 'Marquée comme pas une erreur' },
 };
+/** Written by the system, not offered to users. */
+export const SYSTEM_DECISIONS = { SUPERSEDE: 'Remplacée automatiquement' };
 
 export const SOURCE = { timer: 'Chrono', hours: 'Heures saisies', declared: 'Durée saisie' };
 
