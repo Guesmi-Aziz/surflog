@@ -1,0 +1,57 @@
+/**
+ * Sessions are sent right away; when the network is missing they wait in an
+ * outbox on the phone and are re-sent automatically. Each one carries a
+ * clientId, so the server never stores the same session twice.
+ */
+import { api, ApiError, isNetworkError } from './api.js';
+import { load, save, useStored } from './storage.js';
+
+const KEY = 'outbox';
+let flushing = null;
+
+export const newClientId = () => crypto.randomUUID();
+
+const update = (fn) => save(KEY, fn(load(KEY, [])));
+
+/**
+ * Sends a session. Resolves { status: 'sent', session } or { status: 'queued' }.
+ * Rejects with ApiError when the server refuses the content (shown in the form).
+ */
+export async function submitSession(body, spot) {
+  try {
+    const { session } = await api.createSession(body);
+    return { status: 'sent', session };
+  } catch (error) {
+    if (!isNetworkError(error)) throw error;
+    update((list) => [...list.filter((x) => x.body.clientId !== body.clientId), { body, spot, queuedAt: new Date().toISOString() }]);
+    return { status: 'queued' };
+  }
+}
+
+/** Re-sends waiting sessions. Refused ones stay, with the server's message. */
+export function flushOutbox() {
+  if (flushing) return flushing;
+  flushing = (async () => {
+    for (const item of load(KEY, [])) {
+      try {
+        await api.createSession(item.body);
+        update((list) => list.filter((x) => x.body.clientId !== item.body.clientId));
+      } catch (error) {
+        if (isNetworkError(error)) break; // still offline: try again later
+        const message = error instanceof ApiError ? error.message : String(error);
+        update((list) => list.map((x) => (x.body.clientId === item.body.clientId ? { ...x, error: message } : x)));
+      }
+    }
+  })().finally(() => { flushing = null; });
+  return flushing;
+}
+
+export const discardQueued = (clientId) => update((list) => list.filter((x) => x.body.clientId !== clientId));
+
+export const useOutbox = () => useStored(KEY, [])[0];
+
+/** Flushes at startup and whenever the phone gets its connection back. */
+export function startOutboxSync() {
+  flushOutbox();
+  window.addEventListener('online', flushOutbox);
+}

@@ -1,0 +1,53 @@
+# SurfLog — Frontend
+
+React 19 + Vite, sans bibliothèque d'interface. Pensé pour un téléphone tenu avec les mains mouillées,
+en plein soleil.
+
+```bash
+npm install
+npm run dev     # http://localhost:5173 ; /api est redirigé vers le backend (localhost:3000)
+npm run build
+```
+
+Variables (facultatives) : `VITE_API_URL` (défaut `/api`), `API_PROXY_TARGET` (dev, défaut
+`http://localhost:3000`).
+
+## Parcours
+
+1. **Premier lancement** : un pseudo, jamais de nom réel.
+2. **Session** :
+   - le spot est choisi par GPS (spots les plus proches) ou par recherche, puis mémorisé ;
+   - la bouée **« À l'eau »** lance le chrono ; il survit à un écran verrouillé ou à un rechargement
+     (stocké sur le téléphone) ;
+   - **« Sortir de l'eau »** l'arrête.
+3. **Après la session**, la fiche Surfrider en quelques touches :
+   - déchets et signes de pollution ;
+   - fréquentation (compteurs « non compté » par défaut, différent de 0) ;
+   - produits utilisés, remarque.
+   Les heures viennent du chrono et peuvent être corrigées. Le brouillon est gardé tant qu'il n'est pas
+   envoyé.
+4. **Session déjà faite** : même fiche, avec les heures à saisir (remplace la fiche papier).
+5. **Mes sessions** :
+   - historique avec les conditions de mer relevées automatiquement ;
+   - signalement de symptômes plus tard, avec un consentement explicite.
+
+## Hors ligne
+
+Sans réseau, la session est gardée dans une file sur le téléphone. Elle est renvoyée au retour de la
+connexion (événement `online`) ou au prochain lancement. Chaque session porte un `clientId` : le
+serveur ne l'enregistre jamais deux fois.
+
+## Choix visuels
+
+- **Papier de carte marine** (`#E3EFF2`) et encre Atlantique (`#123B4F`).
+- **Un seul élément fort** : la bouée jaune qui lance et arrête le chrono. Pendant la session, l'écran
+  passe en eau profonde.
+- **Typographies** :
+  - *Atkinson Hyperlegible*, conçue pour la lisibilité, pour le texte ;
+  - *Big Shoulders Display*, façon signalétique de plage, pour les titres et le chrono.
+  Les polices sont embarquées : pas d'appel à un service externe.
+- **Accessibilité** :
+  - cibles tactiles d'au moins 44 px ;
+  - focus visible ;
+  - `prefers-reduced-motion` respecté ;
+  - lien d'évitement.
