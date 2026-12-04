@@ -70,6 +70,7 @@ Règles :
 | GET | `/spots?near=lat,lon` / `?q=` / `?department=` | `limit` ≤ 100 ; jamais la liste complète d'un coup |
 | GET | `/spots/:id` | Détail + classement officiel |
 | GET | `/spots/:id/conditions` | `current`, `hourly` (J → J+2), `tides.upcoming`, `rainLast24h` (mm), `stale`, `fetchedAt` |
+| GET | `/surfers/:waterman/stats` | « Mes stats » : totaux, 12 dernières semaines, série de semaines, records, vagues, spots, contribution ; corrections Data Detective appliquées |
 | GET | `/sessions?waterman=` | Historique (ou dernières sessions reçues), sans les symptômes |
 | GET | `/sessions/:id` | Sans les symptômes |
 | POST | `/sessions` | `201` si créée, `200` si déjà reçue (même `clientId`) |
@@ -98,5 +99,9 @@ Principes : les sessions ne sont jamais modifiées. Une correction acceptée est
 session, remplacer une durée) appliqué au moment du calcul ; le résultat initial est donc toujours
 recalculable. Les anomalies sont recalculées à chaque nouvelle session, avec une empreinte stable
 pour ne pas perdre les décisions. `À vérifier` n'est pas définitif : on peut trancher plus tard.
+
+« Mes stats » suit les mêmes corrections que Surfrider : un doublon accepté n'est compté qu'une
+fois, une durée corrigée remplace l'ancienne. Une session dont l'anomalie est encore ouverte reste
+comptée mais ne peut pas être un record (un chrono oublié n'est pas une performance).
 
 Erreurs : toujours `{ message }`, en français.

@@ -7,6 +7,7 @@ import { createSessionService } from './services/sessionService.js';
 import { apiRouter } from './routes/api.js';
 import { createDataDetectiveService } from './services/dataDetectiveService.js';
 import { createSurfriderService } from './services/surfriderService.js';
+import { createStatsService } from './services/statsService.js';
 import { dataDetectiveRouter, surfriderRouter } from './routes/surfrider.js';
 import { HttpError } from './errors.js';
 
@@ -24,6 +25,7 @@ export function createApp({ db, corsOrigins = [], fetch = globalThis.fetch, now 
   detective.syncAnomalies();
   // Every new session is checked at once, like a real data-quality pipeline.
   const sessions = createSessionService(db, { spots, conditions, now, onSessionAdded: () => detective.syncAnomalies() });
+  const stats = createStatsService(db, { sessions, now });
 
   const app = express();
   app.disable('x-powered-by');
@@ -31,7 +33,7 @@ export function createApp({ db, corsOrigins = [], fetch = globalThis.fetch, now 
   app.use(express.json({ limit: '50kb' }));
 
   app.get('/api/health', (_req, res) => res.json({ status: 'ok' }));
-  app.use('/api', apiRouter({ spots, conditions, sessions }));
+  app.use('/api', apiRouter({ spots, conditions, sessions, stats }));
   app.use('/api/data-detective', dataDetectiveRouter(detective));
   app.use('/api/surfrider', surfriderRouter(surfrider));
 

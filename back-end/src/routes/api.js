@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { ACTIVITIES, ATTENDANCE, POLLUTION_SIGNS, PRODUCTS, SYMPTOMS, WASTE_LEVELS } from '../domain/reference.js';
 
-export function apiRouter({ spots, conditions, sessions }) {
+export function apiRouter({ spots, conditions, sessions, stats }) {
   const r = Router();
 
   r.get('/reference', (_req, res) => {
@@ -15,6 +15,7 @@ export function apiRouter({ spots, conditions, sessions }) {
     res.json(await conditions.forSpot(spots.get(req.params.id)));
   });
 
+  r.get('/surfers/:waterman/stats', (req, res) => res.json(stats.forSurfer(req.params.waterman)));
   r.get('/sessions', (req, res) => res.json(sessions.list(req.query)));
   r.get('/sessions/:id', (req, res) => res.json({ session: sessions.get(req.params.id) }));
   r.post('/sessions', async (req, res) => {

@@ -32,6 +32,7 @@ export const api = {
   nearSpots: (lat, lon, limit = 6) => request('GET', `/spots?near=${lat},${lon}&limit=${limit}`),
   searchSpots: (q, limit = 8) => request('GET', `/spots?q=${encodeURIComponent(q)}&limit=${limit}`),
   conditions: (spotId) => request('GET', `/spots/${encodeURIComponent(spotId)}/conditions`),
+  myStats: (waterman) => request('GET', `/surfers/${encodeURIComponent(waterman)}/stats`),
   mySessions: (waterman) => request('GET', `/sessions?waterman=${encodeURIComponent(waterman)}&limit=100`),
   createSession: (body) => request('POST', '/sessions', body),
   reportHealth: (id, body) => request('PATCH', `/sessions/${encodeURIComponent(id)}/health`, body),

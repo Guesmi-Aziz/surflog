@@ -40,6 +40,13 @@ Variables (facultatives) : `VITE_API_URL` (défaut `/api`), `API_PROXY_TARGET` (
    - historique avec les conditions de mer relevées automatiquement ;
    - signalement de symptômes plus tard, avec un consentement explicite.
 
+6. **Mes stats** (façon Strava) :
+   - série de semaines d'affilée à l'eau et temps par semaine sur 12 semaines ;
+   - totaux, mois en cours comparé au précédent, records (plus longue session, plus grosses
+     vagues, eau la plus froide), hauteur des vagues surfées, spots ;
+   - ce que ses sessions apportent à Surfrider (fiches, sessions hors saison de baignade,
+     signalements, suivis santé) et les sessions en cours de vérification.
+
 ## Espace Surfrider (`/surfrider`)
 
 Écran large, pour les analystes, sans la barre d'onglets du surfeur.

@@ -1,8 +1,9 @@
 import { BrowserRouter, NavLink, Outlet, Route, Routes } from 'react-router-dom';
-import { ListChecks, Waves, Wind } from 'lucide-react';
+import { BarChart3, ListChecks, Waves, Wind } from 'lucide-react';
 import SessionPage from './pages/SessionPage.jsx';
 import HistoryPage from './pages/HistoryPage.jsx';
 import ConditionsPage from './pages/ConditionsPage.jsx';
+import StatsPage from './pages/StatsPage.jsx';
 import { SurfriderLayout } from './components/surfrider/Parts.jsx';
 import DashboardPage from './pages/surfrider/DashboardPage.jsx';
 import VerificationPage from './pages/surfrider/VerificationPage.jsx';
@@ -34,6 +35,10 @@ function Layout() {
           <span>Mes sessions</span>
           {pending > 0 && <span className="tabbar__badge" aria-label={`${pending} en attente`}>{pending}</span>}
         </NavLink>
+        <NavLink to="/stats" className="tabbar__item">
+          <BarChart3 size={22} aria-hidden="true" />
+          <span>Mes stats</span>
+        </NavLink>
       </nav>
     </div>
   );
@@ -52,6 +57,7 @@ export default function App() {
           <Route index element={<SessionPage />} />
           <Route path="conditions" element={<ConditionsPage />} />
           <Route path="sessions" element={<HistoryPage />} />
+          <Route path="stats" element={<StatsPage />} />
           <Route path="*" element={<SessionPage />} />
         </Route>
       </Routes>

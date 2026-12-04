@@ -168,6 +168,11 @@ export function createSessionService(db, { spots, conditions, now = () => new Da
   return {
     get,
 
+    /** Every session of one surfer, oldest first (for their stats). */
+    allFor(waterman) {
+      return db.prepare(`${SELECT} WHERE s.waterman = ? ORDER BY s.date, s.start_time`).all(String(waterman)).map((r) => toSession(r));
+    },
+
     list({ waterman, limit } = {}) {
       const max = Math.min(Math.max(Number(limit) || 50, 1), 200);
       const rows = waterman

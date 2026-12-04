@@ -12,7 +12,7 @@ surveillance des eaux littorales toute l'année.
 | 2 | Parcours « Session » mobile : chrono début/fin, saisie rapide (fréquentation, produits, pollution), hors ligne | ✅ |
 | 3 | Page « Avant la session » : conditions en direct, marées, qualité officielle des eaux | ✅ |
 | 4 | Espace Surfrider : tableau de bord, export CSV/JSON, **Data Detective** (défi BGH Experts & Conseils) | ✅ |
-| 5 | « Mes stats » du surfeur (motivation, façon Strava) | ⏳ |
+| 5 | « Mes stats » du surfeur (motivation, façon Strava) | ✅ |
 | 6 | PWA et hors ligne, passe GreenSkill, README | ⏳ |
 
 ## Lancer
@@ -23,7 +23,8 @@ cd front-end && npm install && npm run dev # http://localhost:5173
 ```
 
 Espace Surfrider : http://localhost:5173/surfrider (lien aussi depuis « Mes sessions »).
-`npm run seed` (dans `back-end`) remet la démo à zéro.
+`npm run seed` (dans `back-end`) remet la démo à zéro. Pour voir « Mes stats » remplies, prendre
+le pseudo d'un surfeur de la démo (par exemple `lea.b` ou `inaki.z`).
 
 ## Défi « Data Detective » (BGH Experts & Conseils)
 
