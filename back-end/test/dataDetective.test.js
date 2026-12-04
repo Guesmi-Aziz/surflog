@@ -124,3 +124,18 @@ test('Surfrider insights leave out excluded sessions; export says how reliable e
     assert.equal((await api.get(`/surfrider/results/${RESULT}/export?format=xml`)).status, 400);
   });
 });
+
+test('a session at a spot no result covers does not run the checks', async () => {
+  const { app, db } = makeApp({ demo: true });
+  let checks = 0; // Data Detective runs its rules inside one transaction
+  const exec = db.exec.bind(db);
+  db.exec = (sql) => { if (sql === 'BEGIN') checks += 1; return exec(sql); };
+  await withServer(app, async (api) => {
+    const s = { waterman: 'demo.jury', date: '2026-11-28', startTime: '09:00', endTime: '10:30' };
+    await api.post('/sessions', { ...s, spotId: '64024-les-cavaliers', clientId: 'a' });
+    await api.post('/sessions', { ...s, spotId: SPOT, date: '2026-12-02', clientId: 'b' }); // after the period
+    assert.equal(checks, 0);
+    await api.post('/sessions', { ...s, spotId: SPOT, clientId: 'c' });
+    assert.equal(checks, 1, 'checked when it belongs to the result');
+  });
+});

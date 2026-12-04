@@ -24,7 +24,7 @@ export function createApp({ db, corsOrigins = [], fetch = globalThis.fetch, now 
   const surfrider = createSurfriderService(db, detective);
   detective.syncAnomalies();
   // Every new session is checked at once, like a real data-quality pipeline.
-  const sessions = createSessionService(db, { spots, conditions, now, onSessionAdded: () => detective.syncAnomalies() });
+  const sessions = createSessionService(db, { spots, conditions, now, onSessionAdded: (added) => detective.syncAnomalies(added) });
   const stats = createStatsService(db, { sessions, now });
 
   const app = express();

@@ -1,0 +1,21 @@
+{
+  "name": "SurfLog : sessions de surf pour Surfrider",
+  "short_name": "SurfLog",
+  "description": "Suivez vos sessions de surf et aidez Surfrider à surveiller la qualité de l'eau toute l'année.",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#E3EFF2",
+  "theme_color": "#123B4F",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Conditions", "url": "/conditions", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Mes stats", "url": "/stats", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

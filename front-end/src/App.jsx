@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter, NavLink, Outlet, Route, Routes } from 'react-router-dom';
 import { BarChart3, ListChecks, Waves, Wind } from 'lucide-react';
 import SessionPage from './pages/SessionPage.jsx';
@@ -5,11 +6,15 @@ import HistoryPage from './pages/HistoryPage.jsx';
 import ConditionsPage from './pages/ConditionsPage.jsx';
 import StatsPage from './pages/StatsPage.jsx';
 import { SurfriderLayout } from './components/surfrider/Parts.jsx';
-import DashboardPage from './pages/surfrider/DashboardPage.jsx';
-import VerificationPage from './pages/surfrider/VerificationPage.jsx';
-import AnomalyPage from './pages/surfrider/AnomalyPage.jsx';
 import { useOutbox } from './lib/outbox.js';
 import { useStored } from './lib/storage.js';
+
+// The Surfrider space is for analysts on a computer: surfers never download it.
+const DashboardPage = lazy(() => import('./pages/surfrider/DashboardPage.jsx'));
+const VerificationPage = lazy(() => import('./pages/surfrider/VerificationPage.jsx'));
+const AnomalyPage = lazy(() => import('./pages/surfrider/AnomalyPage.jsx'));
+
+const Lazy = ({ children }) => <Suspense fallback={<p className="note">Chargement…</p>}>{children}</Suspense>;
 
 function Layout() {
   const pending = useOutbox().length;
@@ -49,9 +54,9 @@ export default function App() {
     <BrowserRouter>
       <Routes>
         <Route path="surfrider" element={<SurfriderLayout />}>
-          <Route index element={<DashboardPage />} />
-          <Route path="verification" element={<VerificationPage />} />
-          <Route path="anomalies/:anomalyId" element={<AnomalyPage />} />
+          <Route index element={<Lazy><DashboardPage /></Lazy>} />
+          <Route path="verification" element={<Lazy><VerificationPage /></Lazy>} />
+          <Route path="anomalies/:anomalyId" element={<Lazy><AnomalyPage /></Lazy>} />
         </Route>
         <Route element={<Layout />}>
           <Route index element={<SessionPage />} />

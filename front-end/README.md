@@ -60,11 +60,19 @@ Variables (facultatives) : `VITE_API_URL` (défaut `/api`), `API_PROXY_TARGET` (
   calculée par le serveur, décision avec motif obligatoire. Le nom de l'analyste est gardé sur
   l'appareil.
 
-## Hors ligne
+## Hors ligne et installation (PWA)
 
-Sans réseau, la session est gardée dans une file sur le téléphone. Elle est renvoyée au retour de la
-connexion (événement `online`) ou au prochain lancement. Chaque session porte un `clientId` : le
-serveur ne l'enregistre jamais deux fois.
+- **Application installable** : manifeste, icônes générées depuis la bouée
+  (`python3 scripts/make-icons.py`), raccourcis Conditions et Mes stats.
+- **Service worker** (`public/sw.js`, écrit à la main, sans dépendance), actif seulement dans le
+  build de production. Il garde l'interface sur le téléphone, donc l'application s'ouvre sans
+  réseau dès la première visite (vérifié en coupant le serveur). Il ne met jamais l'API en cache :
+  l'application garde déjà ses propres données, avec leur date.
+- **Pages Surfrider** chargées à la demande : les surfeur·euse·s ne les téléchargent pas.
+- **Chrono** : il ne se redessine pas quand l'écran est éteint.
+- **Sessions sans réseau** : la session est gardée dans une file sur le téléphone. Elle est
+  renvoyée au retour de la connexion (événement `online`) ou au prochain lancement. Chaque session porte un
+  `clientId` : le serveur ne l'enregistre jamais deux fois.
 
 ## Choix visuels
 

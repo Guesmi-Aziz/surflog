@@ -74,6 +74,19 @@ test('conditions: live call, current hour, tides, then served from cache', async
   });
 });
 
+test('conditions: the browser may reuse the response until the next local hour or the cache expiry', async () => {
+  const { app, clock } = makeApp({ ttlMs: 3_600_000 });
+  await withServer(app, async (api) => {
+    // 09:30 UTC = 10:30 in Biarritz: the current hour changes in 30 min, before the 1 h cache expires.
+    const first = await api.get(`/spots/${SPOT}/conditions`);
+    assert.equal(first.headers.get('cache-control'), 'private, max-age=1800');
+    // 50 min later (11:20 local): the server cache expires in 10 min, before the next hour.
+    clock.now = new Date(clock.now.getTime() + 50 * 60_000);
+    const later = await api.get(`/spots/${SPOT}/conditions`);
+    assert.equal(later.headers.get('cache-control'), 'private, max-age=600');
+  });
+});
+
 test('conditions: expired cache is refreshed; stale data served when Open-Meteo is down', async () => {
   const om = fakeOpenMeteo();
   let down = false;
@@ -91,6 +104,7 @@ test('conditions: expired cache is refreshed; stale data served when Open-Meteo 
     assert.equal(stale.status, 200);
     assert.equal(stale.body.stale, true);
     assert.notEqual(stale.body.fetchedAt, fresh.body.fetchedAt);
+    assert.equal(stale.headers.get('cache-control'), 'no-cache', 'stale data: retry as soon as possible');
   });
 });
 

@@ -72,10 +72,19 @@ export default function SessionPage() {
   const [picking, setPicking] = useState(false);
   const [now, setNow] = useState(() => Date.now());
 
+  // The chrono is computed from startedAt: it only needs redrawing while it can
+  // be seen. Screen off or app in the background (phone in the bag during the
+  // session): no tick, no re-render; it catches up when the screen comes back.
   useEffect(() => {
     if (!live) return undefined;
-    const id = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(id);
+    let id = null;
+    const tick = () => setNow(Date.now());
+    const stop = () => { clearInterval(id); id = null; };
+    const start = () => { if (id === null && !document.hidden) { tick(); id = setInterval(tick, 1000); } };
+    const onVisibility = () => (document.hidden ? stop() : start());
+    start();
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => { stop(); document.removeEventListener('visibilitychange', onVisibility); };
   }, [live]);
 
   if (!profile) return <div className="page"><Onboarding onDone={(waterman) => setProfile({ waterman })} /></div>;

@@ -34,6 +34,9 @@ l'année est justement ce que demande Surfrider.
 - **Marées** : pleines et basses mers calculées à partir de la hauteur d'eau horaire du modèle
   marin, au point de grille au large le plus proche du spot. Indicatives à l'heure près ; le
   marnage est faible en Méditerranée.
+- **Cache navigateur** : `Cache-Control: private, max-age` jusqu'à la prochaine heure locale ou
+  l'expiration du cache serveur (la réponse est identique jusque-là) ; `no-cache` pour des données
+  périmées.
 - **Fenêtre** : `past_days=1`, pour qu'une session saisie le lendemain récupère ses conditions ;
   `timezone=auto` pour l'outre-mer.
 

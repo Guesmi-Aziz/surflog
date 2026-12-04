@@ -209,7 +209,7 @@ export function createSessionService(db, { spots, conditions, now = () => new Da
         if (existing) return { session: toSession(existing), created: false };
         throw error;
       }
-      onSessionAdded();
+      onSessionAdded({ spotId: v.spot.id, date: v.date });
       return { session: get(id), created: true };
     },
 

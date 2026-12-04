@@ -125,36 +125,59 @@ export function createConditionsService(db, { fetch = globalThis.fetch, now = ()
     }
   }
 
+  /**
+   * Seconds during which this exact response stays valid: it only changes when
+   * the server cache expires or at the next local hour (current hour, upcoming
+   * tides). Never for stale data: the app must retry as soon as possible.
+   */
+  function validFor(fetchedAt, stale, utcOffsetSeconds) {
+    if (stale) return 0;
+    const t = now().getTime();
+    const untilExpiry = Math.floor((Date.parse(fetchedAt) + ttlMs - t) / 1000);
+    const localSeconds = Math.floor(t / 1000) + (utcOffsetSeconds ?? 0);
+    const untilNextHour = 3600 - (((localSeconds % 3600) + 3600) % 3600);
+    return Math.max(0, Math.min(untilExpiry, untilNextHour));
+  }
+
+  /** Conditions for the spot from today (local) onwards, current hour and upcoming tides. */
+  async function forSpot(spot) {
+    const { payload, fetchedAt, stale } = await load(spot);
+    return { body: describe(spot, payload, fetchedAt, stale), maxAge: validFor(fetchedAt, stale, payload.utcOffsetSeconds) };
+  }
+
+  function describe(spot, payload, fetchedAt, stale) {
+    const hour = localHour(now(), payload.utcOffsetSeconds);
+    const today = hour.slice(0, 10);
+    const hourly = payload.hourly.filter((h) => h.time >= today);
+    const levels = hourly.map((h) => h.seaLevel).filter((v) => v != null);
+    // Rain washes run-off and overflows into the sea: the last 24 h matter before going in.
+    const lastDay = payload.hourly.filter((h) => h.time <= hour).slice(-24);
+    const rain = lastDay.filter((h) => h.precipitation != null);
+    return {
+      spotId: spot.id,
+      fetchedAt,
+      stale,
+      localTime: hour,
+      timezone: payload.timezone,
+      current: payload.hourly.find((h) => h.time === hour) ?? null,
+      rainLast24h: rain.length ? Math.round(rain.reduce((sum, h) => sum + h.precipitation, 0) * 10) / 10 : null,
+      tides: {
+        upcoming: tideExtremes(payload.hourly).filter((t) => t.time >= hour).slice(0, 6),
+        rangeM: levels.length ? Math.round((Math.max(...levels) - Math.min(...levels)) * 100) / 100 : null,
+        note: 'Hauteur d’eau du modèle au large, à l’heure près : indicatif, ne remplace pas un annuaire des marées.',
+      },
+      hourly,
+      units: payload.units,
+      marineGridPoint: payload.marineGridPoint,
+      source: SOURCE,
+    };
+  }
+
   return {
-    /** Conditions for the spot from today (local) onwards, current hour and upcoming tides. */
-    async forSpot(spot) {
-      const { payload, fetchedAt, stale } = await load(spot);
-      const hour = localHour(now(), payload.utcOffsetSeconds);
-      const today = hour.slice(0, 10);
-      const hourly = payload.hourly.filter((h) => h.time >= today);
-      const levels = hourly.map((h) => h.seaLevel).filter((v) => v != null);
-      // Rain washes run-off and overflows into the sea: the last 24 h matter before going in.
-      const lastDay = payload.hourly.filter((h) => h.time <= hour).slice(-24);
-      const rain = lastDay.filter((h) => h.precipitation != null);
-      return {
-        spotId: spot.id,
-        fetchedAt,
-        stale,
-        localTime: hour,
-        timezone: payload.timezone,
-        current: payload.hourly.find((h) => h.time === hour) ?? null,
-        rainLast24h: rain.length ? Math.round(rain.reduce((sum, h) => sum + h.precipitation, 0) * 10) / 10 : null,
-        tides: {
-          upcoming: tideExtremes(payload.hourly).filter((t) => t.time >= hour).slice(0, 6),
-          rangeM: levels.length ? Math.round((Math.max(...levels) - Math.min(...levels)) * 100) / 100 : null,
-          note: 'Hauteur d’eau du modèle au large, à l’heure près : indicatif, ne remplace pas un annuaire des marées.',
-        },
-        hourly,
-        units: payload.units,
-        marineGridPoint: payload.marineGridPoint,
-        source: SOURCE,
-      };
-    },
+    /** Response body only. */
+    forSpot: async (spot) => (await forSpot(spot)).body,
+    /** Body plus how long a client may reuse it unchanged (Cache-Control max-age). */
+    forSpotWithMaxAge: forSpot,
 
     /** Conditions at the start hour of a session, or null if not available. Never throws. */
     async atHour(spot, date, startTime) {

@@ -164,11 +164,19 @@ export function createDataDetectiveService(db, { now = () => new Date() } = {}) 
     listAnomaliesRaw: listAnomalies,
     acceptedEffect,
 
-    /** Runs the rules on every result's sessions and stores new findings. Idempotent. */
-    syncAnomalies() {
+    /**
+     * Runs the rules on every result's sessions and stores new findings. Idempotent.
+     * With a new session ({ spotId, date }), only the results it belongs to are
+     * checked: a result's anomalies depend only on its own sessions, and most
+     * sessions are logged at spots no result covers.
+     */
+    syncAnomalies(added) {
+      const results = q.results.all().map(toResult)
+        .filter((r) => !added || (r.spotId === added.spotId && added.date >= r.periodStart && added.date <= r.periodEnd));
+      if (!results.length) return;
       const detectedAt = now().toISOString();
       transaction(db, () => {
-        for (const result of q.results.all().map(toResult)) {
+        for (const result of results) {
           const spot = { latitude: result.latitude, longitude: result.longitude };
           for (const finding of detectAnomalies(sessionsFor(result), { spot })) upsertAnomaly(result.id, finding, detectedAt);
         }

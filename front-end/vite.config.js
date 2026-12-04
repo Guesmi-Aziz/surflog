@@ -1,10 +1,11 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// In development, /api is forwarded to the back-end (no CORS, no env file needed).
+// /api is forwarded to the back-end, in dev and in `vite preview` (no CORS, no env file needed).
+const proxy = { '/api': process.env.API_PROXY_TARGET ?? 'http://localhost:3000' };
+
 export default defineConfig({
   plugins: [react()],
-  server: {
-    proxy: { '/api': process.env.API_PROXY_TARGET ?? 'http://localhost:3000' },
-  },
+  server: { proxy },
+  preview: { proxy },
 });

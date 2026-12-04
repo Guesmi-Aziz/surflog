@@ -13,13 +13,19 @@ surveillance des eaux littorales toute l'année.
 | 3 | Page « Avant la session » : conditions en direct, marées, qualité officielle des eaux | ✅ |
 | 4 | Espace Surfrider : tableau de bord, export CSV/JSON, **Data Detective** (défi BGH Experts & Conseils) | ✅ |
 | 5 | « Mes stats » du surfeur (motivation, façon Strava) | ✅ |
-| 6 | PWA et hors ligne, passe GreenSkill, README | ⏳ |
+| 6 | PWA et hors ligne, passe GreenSkill, README | ✅ |
 
 ## Lancer
 
 ```bash
 cd back-end  && npm install && npm start   # API sur http://localhost:3000/api
 cd front-end && npm install && npm run dev # http://localhost:5173
+```
+
+Version de production (installable, hors ligne) :
+
+```bash
+cd front-end && npm run build && npm run preview  # http://localhost:4173
 ```
 
 Espace Surfrider : http://localhost:5173/surfrider (lien aussi depuis « Mes sessions »).
@@ -51,5 +57,11 @@ Depuis ce chiffre, bouton « Vérifier ce résultat » :
 
 Une session envoyée depuis l'application est contrôlée tout de suite : saisir deux fois la même
 session en novembre à la Côte des Basques crée une nouvelle anomalie.
+
+## Sobriété (GreenSkill)
+
+Le projet est passé au skill GreenSkill : 5 corrections, mesurées quand c'était possible (par
+exemple, « spots près de moi » est 22 fois plus rapide, à résultats identiques). Rapport :
+[docs/rapport-greenskill.md](docs/rapport-greenskill.md).
 
 Détails : [back-end/README.md](back-end/README.md), [front-end/README.md](front-end/README.md).

@@ -12,7 +12,10 @@ export function apiRouter({ spots, conditions, sessions, stats }) {
   r.get('/spots', (req, res) => res.json(spots.search(req.query)));
   r.get('/spots/:id', (req, res) => res.json({ spot: spots.get(req.params.id) }));
   r.get('/spots/:id/conditions', async (req, res) => {
-    res.json(await conditions.forSpot(spots.get(req.params.id)));
+    const { body, maxAge } = await conditions.forSpotWithMaxAge(spots.get(req.params.id));
+    // The browser reuses the response while the server would answer the same thing.
+    res.set('Cache-Control', maxAge > 0 ? `private, max-age=${maxAge}` : 'no-cache');
+    res.json(body);
   });
 
   r.get('/surfers/:waterman/stats', (req, res) => res.json(stats.forSurfer(req.params.waterman)));

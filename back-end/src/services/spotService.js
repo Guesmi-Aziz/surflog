@@ -24,9 +24,33 @@ function parseLimit(value, fallback) {
   return Math.min(n, MAX_LIMIT);
 }
 
+/**
+ * Indices of the `k` smallest values, in ascending order; ties keep the
+ * original order (same result as a stable sort, without sorting everything).
+ */
+function smallest(values, k) {
+  const top = [];
+  for (let i = 0; i < values.length; i += 1) {
+    const v = values[i];
+    if (top.length === k && v >= values[top[k - 1]]) continue;
+    let j = top.length === k ? k - 1 : top.length;
+    while (j > 0 && values[top[j - 1]] > v) {
+      top[j] = top[j - 1];
+      j -= 1;
+    }
+    top[j] = i;
+  }
+  return top;
+}
+
 export function createSpotService(db, source) {
   const byId = db.prepare('SELECT * FROM spots WHERE id = ?');
-  const all = db.prepare('SELECT * FROM spots');
+  // Spots only change when the official dataset is re-imported, at startup
+  // (seedDatabase runs before this service is created): their coordinates are
+  // read once, not on every "spots near me" request.
+  const index = db.prepare('SELECT id, latitude, longitude FROM spots').all();
+  const distances = new Float64Array(index.length);
+  const sourceInfo = { name: source.source, publisher: source.publisher, license: source.license, url: source.url, note: source.note };
 
   return {
     get(id) {
@@ -49,9 +73,13 @@ export function createSpotService(db, source) {
         if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) {
           throw badRequest('Paramètre near attendu au format latitude,longitude.');
         }
-        rows = all.all()
-          .map((r) => ({ ...r, distance: distanceKm(lat, lon, r.latitude, r.longitude) }))
-          .sort((a, b) => a.distance - b.distance);
+        for (let i = 0; i < index.length; i += 1) distances[i] = distanceKm(lat, lon, index[i].latitude, index[i].longitude);
+        const nearest = smallest(distances, max).map((i) => ({ ...byId.get(index[i].id), distance: distances[i] }));
+        return {
+          total: index.length,
+          spots: nearest.map((r) => ({ ...toSpot(r), distanceKm: Math.round(r.distance * 10) / 10 })),
+          source: sourceInfo,
+        };
       } else {
         const where = [];
         const params = [];
@@ -67,11 +95,8 @@ export function createSpotService(db, source) {
       }
       return {
         total: rows.length,
-        spots: rows.slice(0, max).map((r) => ({
-          ...toSpot(r),
-          ...(r.distance !== undefined && { distanceKm: Math.round(r.distance * 10) / 10 }),
-        })),
-        source: { name: source.source, publisher: source.publisher, license: source.license, url: source.url, note: source.note },
+        spots: rows.slice(0, max).map(toSpot),
+        source: sourceInfo,
       };
     },
   };
