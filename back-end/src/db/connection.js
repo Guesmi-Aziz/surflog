@@ -2,7 +2,7 @@ import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 
-const SCHEMA_VERSION = 1;
+const SCHEMA_VERSION = 2; // 2: Data Detective (results, anomalies, decisions)
 
 const SCHEMA = `
 -- Official coastal bathing sites (data.gouv.fr), loaded from data/sources/spots-cotiers.json.
@@ -66,6 +66,53 @@ CREATE TABLE IF NOT EXISTS sessions (
 CREATE INDEX IF NOT EXISTS sessions_spot_date ON sessions(spot_id, date);
 CREATE INDEX IF NOT EXISTS sessions_waterman ON sessions(waterman);
 
+-- A result shown to users that can be verified (Data Detective): the cumulative
+-- exposure time at a spot over a period.
+CREATE TABLE IF NOT EXISTS results (
+  id            TEXT PRIMARY KEY,
+  name          TEXT NOT NULL,
+  description   TEXT,
+  spot_id       TEXT NOT NULL REFERENCES spots(id),
+  period_start  TEXT NOT NULL,   -- YYYY-MM-DD, inclusive
+  period_end    TEXT NOT NULL,   -- YYYY-MM-DD, inclusive
+  unit          TEXT NOT NULL
+);
+
+-- Detected anomalies. The correction is an effect applied at calculation time
+-- ({ exclude, overrides }); sessions are never modified.
+CREATE TABLE IF NOT EXISTS anomalies (
+  id                     TEXT PRIMARY KEY,
+  result_id              TEXT NOT NULL REFERENCES results(id),
+  fingerprint            TEXT NOT NULL UNIQUE,
+  type                   TEXT NOT NULL,
+  severity               TEXT NOT NULL,
+  status                 TEXT NOT NULL DEFAULT 'PENDING',
+  description            TEXT NOT NULL,
+  validation_rule        TEXT NOT NULL,
+  explanation            TEXT,
+  affected_records       TEXT NOT NULL,  -- JSON array of session ids
+  highlighted_fields     TEXT NOT NULL,  -- JSON array of field names
+  original_data          TEXT NOT NULL,  -- JSON object
+  correction_action      TEXT NOT NULL,
+  correction_description TEXT NOT NULL,
+  correction_effect      TEXT NOT NULL,  -- JSON { exclude: [ids], overrides: { id: minutes } }
+  detected_at            TEXT NOT NULL
+);
+
+-- Append-only log of user decisions (who, when, why, status before and after).
+CREATE TABLE IF NOT EXISTS decisions (
+  seq              INTEGER PRIMARY KEY AUTOINCREMENT,
+  id               TEXT NOT NULL UNIQUE,
+  anomaly_id       TEXT NOT NULL REFERENCES anomalies(id),
+  result_id        TEXT NOT NULL REFERENCES results(id),
+  decision         TEXT NOT NULL,
+  previous_status  TEXT NOT NULL,
+  new_status       TEXT NOT NULL,
+  reason           TEXT NOT NULL,
+  user             TEXT NOT NULL,
+  created_at       TEXT NOT NULL
+);
+
 -- Last Open-Meteo response per spot. Fresh entries avoid repeated calls; stale
 -- entries are still served (flagged) when the API cannot be reached.
 CREATE TABLE IF NOT EXISTS conditions_cache (
@@ -82,6 +129,7 @@ export function openDatabase(path) {
   // During the night the schema moves fast: an older database is rebuilt, not migrated.
   if (db.prepare('PRAGMA user_version').get().user_version !== SCHEMA_VERSION) {
     db.exec(`PRAGMA foreign_keys = OFF;
+      DROP TABLE IF EXISTS decisions; DROP TABLE IF EXISTS anomalies; DROP TABLE IF EXISTS results;
       DROP TABLE IF EXISTS conditions_cache; DROP TABLE IF EXISTS sessions; DROP TABLE IF EXISTS spots;
       PRAGMA foreign_keys = ON;`);
     db.exec(SCHEMA);

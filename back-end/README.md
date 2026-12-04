@@ -8,6 +8,8 @@ npm start                    # http://localhost:3000/api (base créée et rempli
 npm test                     # base en mémoire, Open-Meteo remplacé par un faux
 npm run fetch:spots          # rafraîchir les spots officiels (jeu de données annuel)
 npm run snapshot:conditions  # enregistrer des conditions réelles pour les spots de démo (secours hors ligne)
+npm run seed                 # remettre la démo Surfrider à zéro (sessions, anomalies, décisions)
+npm run generate:demo        # régénérer data/seed/sessions-demo.json (déterministe)
 ```
 
 ## Données
@@ -18,6 +20,7 @@ npm run snapshot:conditions  # enregistrer des conditions réelles pour les spot
 | Vagues, houle, température de l'eau, hauteur d'eau (marée), vent, météo | **API en direct**, cache d'1 h par spot dans SQLite | [Open-Meteo](https://open-meteo.com/) Marine + Forecast (CC BY 4.0, sans clé) |
 | Secours hors ligne pour la démo | `data/sources/conditions-snapshot.json` (10 spots Côte basque et Landes) | Open-Meteo |
 | Sessions | Collectées par l'application | — |
+| Sessions de démo (65, Côte des Basques, novembre 2026) | Générées à partir des conditions réelles du mois, avec 2 erreurs plantées | `src/scripts/generateDemo.js` |
 
 Le classement officiel repose uniquement sur les prélèvements de **l'été**. La surveillance toute
 l'année est justement ce que demande Surfrider.
@@ -71,5 +74,29 @@ Règles :
 | GET | `/sessions/:id` | Sans les symptômes |
 | POST | `/sessions` | `201` si créée, `200` si déjà reçue (même `clientId`) |
 | PATCH | `/sessions/:id/health` | `{ waterman, symptoms[], healthConsent: true }` |
+
+### Espace Surfrider
+
+| Méthode | Route | Notes |
+|---|---|---|
+| GET | `/surfrider/results/:id/insights` | Pollution, produits, symptômes (totaux), fréquentation ; sessions exclues retirées |
+| GET | `/surfrider/results/:id/export?format=csv\|json` | Une ligne par session, pseudonyme remplacé par `S-xxxxxxxx`, colonne `fiabilite`, pas de symptômes |
+
+### Data Detective
+
+| Méthode | Route | Notes |
+|---|---|---|
+| GET | `/data-detective/results/:id` | Résultat initial et actuel, règle, entrées, détail par jour, statistiques |
+| GET | `/data-detective/results/:id/sources` | Sessions sources et description des champs |
+| GET | `/data-detective/results/:id/anomalies` | Anomalies détectées et leur statut |
+| GET | `/data-detective/anomalies/:id` | Explication, preuves, correction proposée |
+| POST | `/data-detective/anomalies/:id/simulate` | `{ resultId }` → avant / après, sans rien modifier |
+| POST | `/data-detective/anomalies/:id/decision` | `{ decision: ACCEPT\|REVIEW\|REJECT, reason, user }` → `201` ; `409` si déjà tranchée |
+| GET | `/data-detective/results/:id/history` | Historique des décisions, en ajout seul |
+
+Principes : les sessions ne sont jamais modifiées. Une correction acceptée est un effet (exclure une
+session, remplacer une durée) appliqué au moment du calcul ; le résultat initial est donc toujours
+recalculable. Les anomalies sont recalculées à chaque nouvelle session, avec une empreinte stable
+pour ne pas perdre les décisions. `À vérifier` n'est pas définitif : on peut trancher plus tard.
 
 Erreurs : toujours `{ message }`, en français.

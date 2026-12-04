@@ -40,6 +40,19 @@ Variables (facultatives) : `VITE_API_URL` (défaut `/api`), `API_PROXY_TARGET` (
    - historique avec les conditions de mer relevées automatiquement ;
    - signalement de symptômes plus tard, avec un consentement explicite.
 
+## Espace Surfrider (`/surfrider`)
+
+Écran large, pour les analystes, sans la barre d'onglets du surfeur.
+
+- **Tableau de bord** : temps d'exposition cumulé à la Côte des Basques (le chiffre vérifié par Data
+  Detective) avec son état de vérification, détail par jour (les jours avec une anomalie non résolue
+  sont marqués), pollution vue, symptômes (totaux), produits, fréquentation, export CSV/JSON.
+- **Vérification des données** : règle de calcul, résultat initial et actuel côte à côte, anomalies,
+  sessions sources (lignes concernées surlignées), historique des décisions.
+- **Anomalie** : explication, preuves (valeurs en cause surlignées), simulation avant / après
+  calculée par le serveur, décision avec motif obligatoire. Le nom de l'analyste est gardé sur
+  l'appareil.
+
 ## Hors ligne
 
 Sans réseau, la session est gardée dans une file sur le téléphone. Elle est renvoyée au retour de la

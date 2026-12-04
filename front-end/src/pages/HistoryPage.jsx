@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { CloudOff, HeartPulse, Loader2, RefreshCw, Trash2 } from 'lucide-react';
 import { api } from '../lib/api.js';
 import { useStored } from '../lib/storage.js';
@@ -95,7 +96,7 @@ export default function HistoryPage() {
 
   useEffect(() => { load(); }, [load, outbox.length]);
 
-  if (!waterman) return <div className="page"><p className="lede">Commencez par l’onglet Session.</p></div>;
+  if (!waterman) return <div className="page"><p className="lede">Commencez par l’onglet Session.</p><Link className="link" to="/surfrider">Ce que Surfrider fait de vos données</Link></div>;
 
   const total = state.sessions?.reduce((sum, s) => sum + (s.durationMinutes ?? 0), 0) ?? 0;
 
@@ -108,6 +109,7 @@ export default function HistoryPage() {
             {state.sessions.length ? `${duration(total)} dans l’eau en ${state.sessions.length} session${state.sessions.length > 1 ? 's' : ''}.` : 'Aucune session envoyée pour le moment.'}
           </p>
         )}
+        <Link className="link" to="/surfrider">Ce que Surfrider fait de vos données</Link>
       </header>
 
       {outbox.length > 0 && (

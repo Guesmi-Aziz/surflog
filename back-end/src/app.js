@@ -1,21 +1,29 @@
 import cors from 'cors';
 import express from 'express';
-import { seedDatabase, spotsSource } from './db/seed.js';
+import { seedDatabase, seedDemo, spotsSource } from './db/seed.js';
 import { createSpotService } from './services/spotService.js';
 import { createConditionsService } from './services/conditionsService.js';
 import { createSessionService } from './services/sessionService.js';
 import { apiRouter } from './routes/api.js';
+import { createDataDetectiveService } from './services/dataDetectiveService.js';
+import { createSurfriderService } from './services/surfriderService.js';
+import { dataDetectiveRouter, surfriderRouter } from './routes/surfrider.js';
 import { HttpError } from './errors.js';
 
 /**
  * Builds the Express app on an open database (seeded if empty).
  * `fetch` and `now` are injectable so tests never touch the network or the clock.
  */
-export function createApp({ db, corsOrigins = [], fetch = globalThis.fetch, now = () => new Date(), conditionsTtlMs = 3_600_000 }) {
+export function createApp({ db, corsOrigins = [], fetch = globalThis.fetch, now = () => new Date(), conditionsTtlMs = 3_600_000, demo = true }) {
   seedDatabase(db);
+  if (demo) seedDemo(db);
   const spots = createSpotService(db, spotsSource);
   const conditions = createConditionsService(db, { fetch, now, ttlMs: conditionsTtlMs });
-  const sessions = createSessionService(db, { spots, conditions, now });
+  const detective = createDataDetectiveService(db, { now });
+  const surfrider = createSurfriderService(db, detective);
+  detective.syncAnomalies();
+  // Every new session is checked at once, like a real data-quality pipeline.
+  const sessions = createSessionService(db, { spots, conditions, now, onSessionAdded: () => detective.syncAnomalies() });
 
   const app = express();
   app.disable('x-powered-by');
@@ -24,6 +32,8 @@ export function createApp({ db, corsOrigins = [], fetch = globalThis.fetch, now 
 
   app.get('/api/health', (_req, res) => res.json({ status: 'ok' }));
   app.use('/api', apiRouter({ spots, conditions, sessions }));
+  app.use('/api/data-detective', dataDetectiveRouter(detective));
+  app.use('/api/surfrider', surfriderRouter(surfrider));
 
   app.use((req, res) => res.status(404).json({ message: `Route introuvable : ${req.method} ${req.path}` }));
 
@@ -37,5 +47,5 @@ export function createApp({ db, corsOrigins = [], fetch = globalThis.fetch, now 
     return res.status(500).json({ message: 'Erreur interne du serveur.' });
   });
 
-  return { app };
+  return { app, detective };
 }

@@ -44,10 +44,10 @@ export function fakeOpenMeteo({ fail = false } = {}) {
 }
 
 /** App on an in-memory database with a controllable clock. */
-export function makeApp({ fetch = fakeOpenMeteo().fetch, ttlMs } = {}) {
+export function makeApp({ fetch = fakeOpenMeteo().fetch, ttlMs, demo = false } = {}) {
   const clock = { now: NOW };
   const db = openDatabase(':memory:');
-  const { app } = createApp({ db, fetch, now: () => clock.now, conditionsTtlMs: ttlMs });
+  const { app } = createApp({ db, fetch, now: () => clock.now, conditionsTtlMs: ttlMs, demo });
   // The committed offline snapshot must not hide the fake API in tests.
   db.exec('DELETE FROM conditions_cache');
   return { app, db, clock };

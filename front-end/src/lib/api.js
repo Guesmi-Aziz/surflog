@@ -35,4 +35,15 @@ export const api = {
   mySessions: (waterman) => request('GET', `/sessions?waterman=${encodeURIComponent(waterman)}&limit=100`),
   createSession: (body) => request('POST', '/sessions', body),
   reportHealth: (id, body) => request('PATCH', `/sessions/${encodeURIComponent(id)}/health`, body),
+
+  // Surfrider space and Data Detective
+  result: (id) => request('GET', `/data-detective/results/${encodeURIComponent(id)}`),
+  sources: (id) => request('GET', `/data-detective/results/${encodeURIComponent(id)}/sources`),
+  anomalies: (id) => request('GET', `/data-detective/results/${encodeURIComponent(id)}/anomalies`),
+  history: (id) => request('GET', `/data-detective/results/${encodeURIComponent(id)}/history`),
+  anomaly: (id) => request('GET', `/data-detective/anomalies/${encodeURIComponent(id)}`),
+  simulate: (id, resultId) => request('POST', `/data-detective/anomalies/${encodeURIComponent(id)}/simulate`, { resultId }),
+  decide: (id, body) => request('POST', `/data-detective/anomalies/${encodeURIComponent(id)}/decision`, body),
+  insights: (id) => request('GET', `/surfrider/results/${encodeURIComponent(id)}/insights`),
+  exportUrl: (id, format) => `${BASE}/surfrider/results/${encodeURIComponent(id)}/export?format=${format}`,
 };

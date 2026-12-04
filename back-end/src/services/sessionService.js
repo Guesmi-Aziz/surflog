@@ -85,7 +85,7 @@ function symptomsInput(body, errors) {
   return codeList(body.symptoms, SYMPTOM, 'Symptômes', errors);
 }
 
-export function createSessionService(db, { spots, conditions, now = () => new Date() }) {
+export function createSessionService(db, { spots, conditions, now = () => new Date(), onSessionAdded = () => {} }) {
   const SELECT = `SELECT s.*, p.label AS spot_label, p.commune, p.department_code, p.official_quality
     FROM sessions s JOIN spots p ON p.id = s.spot_id`;
   const byId = db.prepare(`${SELECT} WHERE s.id = ?`);
@@ -204,6 +204,7 @@ export function createSessionService(db, { spots, conditions, now = () => new Da
         if (existing) return { session: toSession(existing), created: false };
         throw error;
       }
+      onSessionAdded();
       return { session: get(id), created: true };
     },
 

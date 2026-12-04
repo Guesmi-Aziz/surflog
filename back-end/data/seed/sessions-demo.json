@@ -1,0 +1,2269 @@
+{
+  "description": "Sessions de DÉMONSTRATION générées à partir des conditions réelles (Open-Meteo) de novembre 2026 à la Côte des Basques. Pseudonymes fictifs.",
+  "generatedBy": "src/scripts/generateDemo.js (seed 2026)",
+  "sessions": [
+    {
+      "id": "SES-001",
+      "clientId": "demo-001",
+      "waterman": "lea.b",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-01",
+      "startTime": "10:30",
+      "endTime": "12:10",
+      "declaredDuration": null,
+      "durationMinutes": 100,
+      "durationSource": "timer",
+      "attendance": {
+        "swimmers": 1,
+        "nauticalUsers": 24,
+        "boatsFishing": null,
+        "boatsLeisure": 0,
+        "boatsSailing": 0
+      },
+      "products": [],
+      "wasteLevel": "aucun",
+      "pollution": [],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 1.32,
+        "wavePeriod": 12.7,
+        "swellHeight": 1.32,
+        "waterTemperature": 17.5,
+        "airTemperature": 15.8,
+        "windSpeed": 20.1
+      },
+      "submittedAt": "2026-11-01T11:42:00Z"
+    },
+    {
+      "id": "SES-002",
+      "clientId": "demo-002",
+      "waterman": "tom.e",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-01",
+      "startTime": "11:15",
+      "endTime": "12:45",
+      "declaredDuration": null,
+      "durationMinutes": 90,
+      "durationSource": "hours",
+      "attendance": {
+        "swimmers": null,
+        "nauticalUsers": 16,
+        "boatsFishing": 2,
+        "boatsLeisure": 1,
+        "boatsSailing": null
+      },
+      "products": [],
+      "wasteLevel": "aucun",
+      "pollution": [
+        "megots"
+      ],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 1.34,
+        "wavePeriod": 12.5,
+        "swellHeight": 1.34,
+        "waterTemperature": 17.6,
+        "airTemperature": 15.9,
+        "windSpeed": 23.6
+      },
+      "submittedAt": "2026-11-01T12:43:00Z"
+    },
+    {
+      "id": "SES-003",
+      "clientId": "demo-003",
+      "waterman": "sara.k",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-02",
+      "startTime": "09:00",
+      "endTime": "10:55",
+      "declaredDuration": null,
+      "durationMinutes": 115,
+      "durationSource": "hours",
+      "attendance": {
+        "swimmers": null,
+        "nauticalUsers": null,
+        "boatsFishing": 1,
+        "boatsLeisure": null,
+        "boatsSailing": 0
+      },
+      "products": [],
+      "wasteLevel": "aucun",
+      "pollution": [],
+      "symptoms": [
+        "irritation_cutanee"
+      ],
+      "conditions": {
+        "waveHeight": 1.2,
+        "wavePeriod": 10.65,
+        "swellHeight": 1.08,
+        "waterTemperature": 17.4,
+        "airTemperature": 7.3,
+        "windSpeed": 9.3
+      },
+      "submittedAt": "2026-11-02T10:07:00Z"
+    },
+    {
+      "id": "SES-004",
+      "clientId": "demo-004",
+      "waterman": "maite.l",
+      "spotId": "64122-cote-des-basques",
+      "activity": "longboard",
+      "date": "2026-11-03",
+      "startTime": "09:15",
+      "endTime": "11:15",
+      "declaredDuration": null,
+      "durationMinutes": 120,
+      "durationSource": "hours",
+      "attendance": {
+        "swimmers": null,
+        "nauticalUsers": 12,
+        "boatsFishing": 2,
+        "boatsLeisure": null,
+        "boatsSailing": 0
+      },
+      "products": [],
+      "wasteLevel": "aucun",
+      "pollution": [],
+      "symptoms": null,
+      "conditions": {
+        "waveHeight": 1.06,
+        "wavePeriod": 7.85,
+        "swellHeight": 0.88,
+        "waterTemperature": 17.1,
+        "airTemperature": 5.7,
+        "windSpeed": 3.8
+      },
+      "submittedAt": "2026-11-03T11:28:00Z"
+    },
+    {
+      "id": "SES-005",
+      "clientId": "demo-005",
+      "waterman": "tom.e",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-03",
+      "startTime": "10:00",
+      "endTime": "11:40",
+      "declaredDuration": null,
+      "durationMinutes": 100,
+      "durationSource": "timer",
+      "attendance": {
+        "swimmers": null,
+        "nauticalUsers": 10,
+        "boatsFishing": 0,
+        "boatsLeisure": 0,
+        "boatsSailing": null
+      },
+      "products": [
+        "creme_solaire"
+      ],
+      "wasteLevel": "aucun",
+      "pollution": [],
+      "symptoms": null,
+      "conditions": {
+        "waveHeight": 1.02,
+        "wavePeriod": 7.7,
+        "swellHeight": 0.88,
+        "waterTemperature": 17.1,
+        "airTemperature": 7.3,
+        "windSpeed": 4.5
+      },
+      "submittedAt": "2026-11-03T11:03:00Z"
+    },
+    {
+      "id": "SES-006",
+      "clientId": "demo-006",
+      "waterman": "inaki.z",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-03",
+      "startTime": "10:45",
+      "endTime": "11:40",
+      "declaredDuration": null,
+      "durationMinutes": 55,
+      "durationSource": "hours",
+      "attendance": {
+        "swimmers": 1,
+        "nauticalUsers": 16,
+        "boatsFishing": 1,
+        "boatsLeisure": 0,
+        "boatsSailing": 0
+      },
+      "products": [
+        "creme_hydratante"
+      ],
+      "wasteLevel": "aucun",
+      "pollution": [
+        "eau_coloree"
+      ],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 1.02,
+        "wavePeriod": 7.7,
+        "swellHeight": 0.88,
+        "waterTemperature": 17.1,
+        "airTemperature": 7.3,
+        "windSpeed": 4.5
+      },
+      "submittedAt": "2026-11-03T11:27:00Z"
+    },
+    {
+      "id": "SES-007",
+      "clientId": "demo-007",
+      "waterman": "lea.b",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-03",
+      "startTime": "11:00",
+      "endTime": "12:20",
+      "declaredDuration": null,
+      "durationMinutes": 80,
+      "durationSource": "timer",
+      "attendance": {
+        "swimmers": null,
+        "nauticalUsers": null,
+        "boatsFishing": 1,
+        "boatsLeisure": null,
+        "boatsSailing": 0
+      },
+      "products": [
+        "parfum_deodorant"
+      ],
+      "wasteLevel": "aucun",
+      "pollution": [
+        "megots"
+      ],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 1.02,
+        "wavePeriod": 7.65,
+        "swellHeight": 0.88,
+        "waterTemperature": 17.1,
+        "airTemperature": 8.7,
+        "windSpeed": 5.1
+      },
+      "submittedAt": "2026-11-03T11:46:00Z"
+    },
+    {
+      "id": "SES-008",
+      "clientId": "demo-008",
+      "waterman": "sara.k",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-03",
+      "startTime": "15:00",
+      "endTime": "16:10",
+      "declaredDuration": null,
+      "durationMinutes": 70,
+      "durationSource": "timer",
+      "attendance": {
+        "swimmers": 1,
+        "nauticalUsers": 12,
+        "boatsFishing": 1,
+        "boatsLeisure": null,
+        "boatsSailing": null
+      },
+      "products": [],
+      "wasteLevel": "aucun",
+      "pollution": [
+        "odeur"
+      ],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 0.98,
+        "wavePeriod": 7.6,
+        "swellHeight": 0.84,
+        "waterTemperature": 17.1,
+        "airTemperature": 11.1,
+        "windSpeed": 10.7
+      },
+      "submittedAt": "2026-11-03T16:20:00Z"
+    },
+    {
+      "id": "SES-009",
+      "clientId": "demo-009",
+      "waterman": "nina.p",
+      "spotId": "64122-cote-des-basques",
+      "activity": "bodyboard",
+      "date": "2026-11-05",
+      "startTime": "15:30",
+      "endTime": "16:15",
+      "declaredDuration": null,
+      "durationMinutes": 45,
+      "durationSource": "timer",
+      "attendance": {
+        "swimmers": 0,
+        "nauticalUsers": 6,
+        "boatsFishing": null,
+        "boatsLeisure": null,
+        "boatsSailing": null
+      },
+      "products": [],
+      "wasteLevel": "aucun",
+      "pollution": [],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 0.7,
+        "wavePeriod": 13.4,
+        "swellHeight": 0.66,
+        "waterTemperature": 16.9,
+        "airTemperature": 15.6,
+        "windSpeed": 11.5
+      },
+      "submittedAt": "2026-11-05T16:43:00Z"
+    },
+    {
+      "id": "SES-010",
+      "clientId": "demo-010",
+      "waterman": "tom.e",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-05",
+      "startTime": "15:30",
+      "endTime": "16:30",
+      "declaredDuration": null,
+      "durationMinutes": 60,
+      "durationSource": "hours",
+      "attendance": {
+        "swimmers": null,
+        "nauticalUsers": 8,
+        "boatsFishing": null,
+        "boatsLeisure": null,
+        "boatsSailing": 0
+      },
+      "products": [],
+      "wasteLevel": "aucun",
+      "pollution": [],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 0.7,
+        "wavePeriod": 13.4,
+        "swellHeight": 0.66,
+        "waterTemperature": 16.9,
+        "airTemperature": 15.6,
+        "windSpeed": 11.5
+      },
+      "submittedAt": "2026-11-05T16:55:00Z"
+    },
+    {
+      "id": "SES-011",
+      "clientId": "demo-011",
+      "waterman": "maite.l",
+      "spotId": "64122-cote-des-basques",
+      "activity": "longboard",
+      "date": "2026-11-11",
+      "startTime": "11:15",
+      "endTime": "12:50",
+      "declaredDuration": null,
+      "durationMinutes": 95,
+      "durationSource": "timer",
+      "attendance": {
+        "swimmers": null,
+        "nauticalUsers": 11,
+        "boatsFishing": null,
+        "boatsLeisure": 0,
+        "boatsSailing": 0
+      },
+      "products": [],
+      "wasteLevel": "aucun",
+      "pollution": [],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 0.8,
+        "wavePeriod": 11.9,
+        "swellHeight": 0.8,
+        "waterTemperature": 16.8,
+        "airTemperature": 20.2,
+        "windSpeed": 7.3
+      },
+      "submittedAt": "2026-11-11T13:04:00Z"
+    },
+    {
+      "id": "SES-012",
+      "clientId": "demo-012",
+      "waterman": "inaki.z",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-11",
+      "startTime": "14:45",
+      "endTime": "16:20",
+      "declaredDuration": null,
+      "durationMinutes": 95,
+      "durationSource": "hours",
+      "attendance": {
+        "swimmers": 1,
+        "nauticalUsers": 7,
+        "boatsFishing": 1,
+        "boatsLeisure": null,
+        "boatsSailing": null
+      },
+      "products": [],
+      "wasteLevel": "quelques",
+      "pollution": [
+        "dechets_plastiques"
+      ],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 0.8,
+        "wavePeriod": 11.6,
+        "swellHeight": 0.76,
+        "waterTemperature": 16.9,
+        "airTemperature": 22.2,
+        "windSpeed": 13.3
+      },
+      "submittedAt": "2026-11-11T15:52:00Z"
+    },
+    {
+      "id": "SES-013",
+      "clientId": "demo-013",
+      "waterman": "tom.e",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-13",
+      "startTime": "09:00",
+      "endTime": "10:05",
+      "declaredDuration": null,
+      "durationMinutes": 65,
+      "durationSource": "timer",
+      "attendance": {
+        "swimmers": 1,
+        "nauticalUsers": 11,
+        "boatsFishing": 1,
+        "boatsLeisure": 0,
+        "boatsSailing": null
+      },
+      "products": [],
+      "wasteLevel": "aucun",
+      "pollution": [],
+      "symptoms": [
+        "otite"
+      ],
+      "conditions": {
+        "waveHeight": 0.82,
+        "wavePeriod": 6.1,
+        "swellHeight": 0.7,
+        "waterTemperature": 16.8,
+        "airTemperature": 12.4,
+        "windSpeed": 16.1
+      },
+      "submittedAt": "2026-11-13T10:26:00Z"
+    },
+    {
+      "id": "SES-014",
+      "clientId": "demo-014",
+      "waterman": "hugo.d",
+      "spotId": "64122-cote-des-basques",
+      "activity": "bodyboard",
+      "date": "2026-11-13",
+      "startTime": "11:15",
+      "endTime": "12:45",
+      "declaredDuration": null,
+      "durationMinutes": 90,
+      "durationSource": "hours",
+      "attendance": {
+        "swimmers": null,
+        "nauticalUsers": 10,
+        "boatsFishing": 0,
+        "boatsLeisure": null,
+        "boatsSailing": null
+      },
+      "products": [
+        "parfum_deodorant"
+      ],
+      "wasteLevel": "beaucoup",
+      "pollution": [
+        "dechets_plastiques",
+        "mousse",
+        "odeur"
+      ],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 0.82,
+        "wavePeriod": 6.1,
+        "swellHeight": 0.74,
+        "waterTemperature": 16.8,
+        "airTemperature": 12.4,
+        "windSpeed": 12.2
+      },
+      "submittedAt": "2026-11-13T12:32:00Z"
+    },
+    {
+      "id": "SES-015",
+      "clientId": "demo-015",
+      "waterman": "inaki.z",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-13",
+      "startTime": "09:45",
+      "endTime": "11:00",
+      "declaredDuration": null,
+      "durationMinutes": 75,
+      "durationSource": "timer",
+      "attendance": {
+        "swimmers": 1,
+        "nauticalUsers": 12,
+        "boatsFishing": 2,
+        "boatsLeisure": null,
+        "boatsSailing": null
+      },
+      "products": [
+        "parfum_deodorant"
+      ],
+      "wasteLevel": "beaucoup",
+      "pollution": [
+        "dechets_plastiques"
+      ],
+      "symptoms": null,
+      "conditions": {
+        "waveHeight": 0.84,
+        "wavePeriod": 6.2,
+        "swellHeight": 0.76,
+        "waterTemperature": 16.8,
+        "airTemperature": 14,
+        "windSpeed": 8.6
+      },
+      "submittedAt": "2026-11-13T10:25:00Z"
+    },
+    {
+      "id": "SES-016",
+      "clientId": "demo-016",
+      "waterman": "inaki.z",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-13",
+      "startTime": "09:40",
+      "endTime": "11:00",
+      "declaredDuration": null,
+      "durationMinutes": 80,
+      "durationSource": "hours",
+      "attendance": {
+        "swimmers": 1,
+        "nauticalUsers": 12,
+        "boatsFishing": 2,
+        "boatsLeisure": null,
+        "boatsSailing": null
+      },
+      "products": [
+        "parfum_deodorant"
+      ],
+      "wasteLevel": "beaucoup",
+      "pollution": [
+        "dechets_plastiques"
+      ],
+      "symptoms": null,
+      "conditions": {
+        "waveHeight": 0.84,
+        "wavePeriod": 6.2,
+        "swellHeight": 0.76,
+        "waterTemperature": 16.8,
+        "airTemperature": 14,
+        "windSpeed": 8.6
+      },
+      "submittedAt": "2026-11-13T12:35:00Z"
+    },
+    {
+      "id": "SES-017",
+      "clientId": "demo-017",
+      "waterman": "jon.a",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-15",
+      "startTime": "15:00",
+      "endTime": "16:55",
+      "declaredDuration": null,
+      "durationMinutes": 115,
+      "durationSource": "timer",
+      "attendance": {
+        "swimmers": 2,
+        "nauticalUsers": null,
+        "boatsFishing": null,
+        "boatsLeisure": 0,
+        "boatsSailing": 0
+      },
+      "products": [],
+      "wasteLevel": "aucun",
+      "pollution": [],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 0.78,
+        "wavePeriod": 5.95,
+        "swellHeight": 0.52,
+        "waterTemperature": 16.5,
+        "airTemperature": 17.9,
+        "windSpeed": 26.1
+      },
+      "submittedAt": "2026-11-15T17:22:00Z"
+    },
+    {
+      "id": "SES-018",
+      "clientId": "demo-018",
+      "waterman": "lea.b",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-15",
+      "startTime": "15:15",
+      "endTime": "17:05",
+      "declaredDuration": null,
+      "durationMinutes": 110,
+      "durationSource": "hours",
+      "attendance": {
+        "swimmers": 0,
+        "nauticalUsers": null,
+        "boatsFishing": 0,
+        "boatsLeisure": 0,
+        "boatsSailing": 0
+      },
+      "products": [],
+      "wasteLevel": "aucun",
+      "pollution": [
+        "megots"
+      ],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 0.78,
+        "wavePeriod": 5.95,
+        "swellHeight": 0.52,
+        "waterTemperature": 16.5,
+        "airTemperature": 17.9,
+        "windSpeed": 26.1
+      },
+      "submittedAt": "2026-11-15T17:30:00Z"
+    },
+    {
+      "id": "SES-019",
+      "clientId": "demo-019",
+      "waterman": "inaki.z",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-15",
+      "startTime": "15:30",
+      "endTime": "16:50",
+      "declaredDuration": null,
+      "durationMinutes": 80,
+      "durationSource": "timer",
+      "attendance": {
+        "swimmers": 0,
+        "nauticalUsers": null,
+        "boatsFishing": null,
+        "boatsLeisure": 0,
+        "boatsSailing": 0
+      },
+      "products": [],
+      "wasteLevel": "aucun",
+      "pollution": [],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 0.78,
+        "wavePeriod": 5.95,
+        "swellHeight": 0.52,
+        "waterTemperature": 16.5,
+        "airTemperature": 17.9,
+        "windSpeed": 26.1
+      },
+      "submittedAt": "2026-11-15T16:34:00Z"
+    },
+    {
+      "id": "SES-020",
+      "clientId": "demo-020",
+      "waterman": "maite.l",
+      "spotId": "64122-cote-des-basques",
+      "activity": "longboard",
+      "date": "2026-11-15",
+      "startTime": "15:30",
+      "endTime": "17:15",
+      "declaredDuration": null,
+      "durationMinutes": 105,
+      "durationSource": "hours",
+      "attendance": {
+        "swimmers": 0,
+        "nauticalUsers": 8,
+        "boatsFishing": 2,
+        "boatsLeisure": 0,
+        "boatsSailing": 0
+      },
+      "products": [
+        "parfum_deodorant",
+        "creme_hydratante"
+      ],
+      "wasteLevel": "aucun",
+      "pollution": [],
+      "symptoms": null,
+      "conditions": {
+        "waveHeight": 0.78,
+        "wavePeriod": 5.95,
+        "swellHeight": 0.52,
+        "waterTemperature": 16.5,
+        "airTemperature": 17.9,
+        "windSpeed": 26.1
+      },
+      "submittedAt": "2026-11-15T17:24:00Z"
+    },
+    {
+      "id": "SES-021",
+      "clientId": "demo-021",
+      "waterman": "sara.k",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-15",
+      "startTime": "15:30",
+      "endTime": "17:00",
+      "declaredDuration": null,
+      "durationMinutes": 90,
+      "durationSource": "hours",
+      "attendance": {
+        "swimmers": null,
+        "nauticalUsers": 9,
+        "boatsFishing": null,
+        "boatsLeisure": null,
+        "boatsSailing": null
+      },
+      "products": [
+        "creme_solaire"
+      ],
+      "wasteLevel": "aucun",
+      "pollution": [],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 0.78,
+        "wavePeriod": 5.95,
+        "swellHeight": 0.52,
+        "waterTemperature": 16.5,
+        "airTemperature": 17.9,
+        "windSpeed": 26.1
+      },
+      "submittedAt": "2026-11-15T17:23:00Z"
+    },
+    {
+      "id": "SES-022",
+      "clientId": "demo-022",
+      "waterman": "inaki.z",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-16",
+      "startTime": "08:15",
+      "endTime": "09:20",
+      "declaredDuration": null,
+      "durationMinutes": 65,
+      "durationSource": "timer",
+      "attendance": {
+        "swimmers": null,
+        "nauticalUsers": 37,
+        "boatsFishing": 0,
+        "boatsLeisure": null,
+        "boatsSailing": null
+      },
+      "products": [],
+      "wasteLevel": "aucun",
+      "pollution": [],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 2.04,
+        "wavePeriod": 9.9,
+        "swellHeight": 2.04,
+        "waterTemperature": 16.3,
+        "airTemperature": 14,
+        "windSpeed": 11.8
+      },
+      "submittedAt": "2026-11-16T09:17:00Z"
+    },
+    {
+      "id": "SES-023",
+      "clientId": "demo-023",
+      "waterman": "hugo.d",
+      "spotId": "64122-cote-des-basques",
+      "activity": "bodyboard",
+      "date": "2026-11-16",
+      "startTime": "10:30",
+      "endTime": "11:20",
+      "declaredDuration": null,
+      "durationMinutes": 50,
+      "durationSource": "timer",
+      "attendance": {
+        "swimmers": null,
+        "nauticalUsers": 16,
+        "boatsFishing": null,
+        "boatsLeisure": 1,
+        "boatsSailing": 0
+      },
+      "products": [],
+      "wasteLevel": "aucun",
+      "pollution": [],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 1.96,
+        "wavePeriod": 9.8,
+        "swellHeight": 1.96,
+        "waterTemperature": 16.4,
+        "airTemperature": 15.8,
+        "windSpeed": 8.5
+      },
+      "submittedAt": "2026-11-16T11:23:00Z"
+    },
+    {
+      "id": "SES-024",
+      "clientId": "demo-024",
+      "waterman": "sara.k",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-16",
+      "startTime": "12:00",
+      "endTime": "13:10",
+      "declaredDuration": null,
+      "durationMinutes": 70,
+      "durationSource": "hours",
+      "attendance": {
+        "swimmers": 3,
+        "nauticalUsers": 21,
+        "boatsFishing": null,
+        "boatsLeisure": null,
+        "boatsSailing": 0
+      },
+      "products": [
+        "creme_solaire"
+      ],
+      "wasteLevel": "aucun",
+      "pollution": [],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 1.78,
+        "wavePeriod": 9.45,
+        "swellHeight": 1.78,
+        "waterTemperature": 16.4,
+        "airTemperature": 19.2,
+        "windSpeed": 11.9
+      },
+      "submittedAt": "2026-11-16T13:12:00Z"
+    },
+    {
+      "id": "SES-025",
+      "clientId": "demo-025",
+      "waterman": "lea.b",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-16",
+      "startTime": "15:15",
+      "endTime": "17:15",
+      "declaredDuration": null,
+      "durationMinutes": 120,
+      "durationSource": "timer",
+      "attendance": {
+        "swimmers": 0,
+        "nauticalUsers": 22,
+        "boatsFishing": 2,
+        "boatsLeisure": null,
+        "boatsSailing": 0
+      },
+      "products": [],
+      "wasteLevel": "aucun",
+      "pollution": [],
+      "symptoms": null,
+      "conditions": {
+        "waveHeight": 1.56,
+        "wavePeriod": 8.9,
+        "swellHeight": 1.52,
+        "waterTemperature": 16.5,
+        "airTemperature": 19.6,
+        "windSpeed": 24.9
+      },
+      "submittedAt": "2026-11-16T17:28:00Z"
+    },
+    {
+      "id": "SES-026",
+      "clientId": "demo-026",
+      "waterman": "tom.e",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-17",
+      "startTime": "11:15",
+      "endTime": "12:30",
+      "declaredDuration": null,
+      "durationMinutes": 75,
+      "durationSource": "timer",
+      "attendance": {
+        "swimmers": null,
+        "nauticalUsers": 13,
+        "boatsFishing": null,
+        "boatsLeisure": 0,
+        "boatsSailing": null
+      },
+      "products": [],
+      "wasteLevel": "aucun",
+      "pollution": [],
+      "symptoms": null,
+      "conditions": {
+        "waveHeight": 1.44,
+        "wavePeriod": 8.95,
+        "swellHeight": 1.4,
+        "waterTemperature": 16.4,
+        "airTemperature": 17.1,
+        "windSpeed": 22.5
+      },
+      "submittedAt": "2026-11-17T12:57:00Z"
+    },
+    {
+      "id": "SES-027",
+      "clientId": "demo-027",
+      "waterman": "inaki.z",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-17",
+      "startTime": "11:45",
+      "endTime": "13:10",
+      "declaredDuration": null,
+      "durationMinutes": 85,
+      "durationSource": "timer",
+      "attendance": {
+        "swimmers": 2,
+        "nauticalUsers": null,
+        "boatsFishing": null,
+        "boatsLeisure": null,
+        "boatsSailing": null
+      },
+      "products": [
+        "creme_solaire"
+      ],
+      "wasteLevel": "aucun",
+      "pollution": [
+        "megots"
+      ],
+      "symptoms": null,
+      "conditions": {
+        "waveHeight": 1.44,
+        "wavePeriod": 8.95,
+        "swellHeight": 1.4,
+        "waterTemperature": 16.4,
+        "airTemperature": 17.1,
+        "windSpeed": 22.5
+      },
+      "submittedAt": "2026-11-17T12:31:00Z"
+    },
+    {
+      "id": "SES-028",
+      "clientId": "demo-028",
+      "waterman": "hugo.d",
+      "spotId": "64122-cote-des-basques",
+      "activity": "bodyboard",
+      "date": "2026-11-17",
+      "startTime": "12:15",
+      "endTime": "13:35",
+      "declaredDuration": null,
+      "durationMinutes": 80,
+      "durationSource": "timer",
+      "attendance": {
+        "swimmers": 0,
+        "nauticalUsers": 18,
+        "boatsFishing": null,
+        "boatsLeisure": null,
+        "boatsSailing": 0
+      },
+      "products": [],
+      "wasteLevel": "aucun",
+      "pollution": [],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 1.5,
+        "wavePeriod": 8.9,
+        "swellHeight": 1.5,
+        "waterTemperature": 16.4,
+        "airTemperature": 17.1,
+        "windSpeed": 10.9
+      },
+      "submittedAt": "2026-11-17T12:47:00Z"
+    },
+    {
+      "id": "SES-029",
+      "clientId": "demo-029",
+      "waterman": "lea.b",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-17",
+      "startTime": "12:15",
+      "endTime": "13:40",
+      "declaredDuration": null,
+      "durationMinutes": 85,
+      "durationSource": "hours",
+      "attendance": {
+        "swimmers": 3,
+        "nauticalUsers": 18,
+        "boatsFishing": null,
+        "boatsLeisure": 1,
+        "boatsSailing": 0
+      },
+      "products": [
+        "creme_solaire",
+        "parfum_deodorant"
+      ],
+      "wasteLevel": "aucun",
+      "pollution": [],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 1.5,
+        "wavePeriod": 8.9,
+        "swellHeight": 1.5,
+        "waterTemperature": 16.4,
+        "airTemperature": 17.1,
+        "windSpeed": 10.9
+      },
+      "submittedAt": "2026-11-17T13:31:00Z"
+    },
+    {
+      "id": "SES-030",
+      "clientId": "demo-030",
+      "waterman": "inaki.z",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-18",
+      "startTime": "08:00",
+      "endTime": "09:40",
+      "declaredDuration": null,
+      "durationMinutes": 100,
+      "durationSource": "timer",
+      "attendance": {
+        "swimmers": 3,
+        "nauticalUsers": 38,
+        "boatsFishing": 2,
+        "boatsLeisure": null,
+        "boatsSailing": null
+      },
+      "products": [
+        "creme_solaire"
+      ],
+      "wasteLevel": "aucun",
+      "pollution": [
+        "megots"
+      ],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 2.68,
+        "wavePeriod": 10.2,
+        "swellHeight": 2.68,
+        "waterTemperature": 16.4,
+        "airTemperature": 15.3,
+        "windSpeed": 26.8
+      },
+      "submittedAt": "2026-11-18T08:52:00Z"
+    },
+    {
+      "id": "SES-031",
+      "clientId": "demo-031",
+      "waterman": "jon.a",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-18",
+      "startTime": "09:00",
+      "endTime": "11:00",
+      "declaredDuration": null,
+      "durationMinutes": 120,
+      "durationSource": "hours",
+      "attendance": {
+        "swimmers": null,
+        "nauticalUsers": 50,
+        "boatsFishing": 0,
+        "boatsLeisure": null,
+        "boatsSailing": null
+      },
+      "products": [],
+      "wasteLevel": "quelques",
+      "pollution": [
+        "dechets_plastiques"
+      ],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 2.78,
+        "wavePeriod": 10.5,
+        "swellHeight": 2.76,
+        "waterTemperature": 16.4,
+        "airTemperature": 15.1,
+        "windSpeed": 23.4
+      },
+      "submittedAt": "2026-11-18T11:27:00Z"
+    },
+    {
+      "id": "SES-032",
+      "clientId": "demo-032",
+      "waterman": "lea.b",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-18",
+      "startTime": "09:45",
+      "endTime": "11:30",
+      "declaredDuration": null,
+      "durationMinutes": 105,
+      "durationSource": "hours",
+      "attendance": {
+        "swimmers": null,
+        "nauticalUsers": 28,
+        "boatsFishing": null,
+        "boatsLeisure": null,
+        "boatsSailing": 0
+      },
+      "products": [],
+      "wasteLevel": "aucun",
+      "pollution": [],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 2.78,
+        "wavePeriod": 10.5,
+        "swellHeight": 2.76,
+        "waterTemperature": 16.4,
+        "airTemperature": 15.1,
+        "windSpeed": 23.4
+      },
+      "submittedAt": "2026-11-18T11:54:00Z"
+    },
+    {
+      "id": "SES-033",
+      "clientId": "demo-033",
+      "waterman": "jon.a",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-21",
+      "startTime": "08:45",
+      "endTime": "10:45",
+      "declaredDuration": null,
+      "durationMinutes": 120,
+      "durationSource": "timer",
+      "attendance": {
+        "swimmers": null,
+        "nauticalUsers": null,
+        "boatsFishing": 2,
+        "boatsLeisure": null,
+        "boatsSailing": 0
+      },
+      "products": [],
+      "wasteLevel": "aucun",
+      "pollution": [],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 2.02,
+        "wavePeriod": 11.05,
+        "swellHeight": 2.02,
+        "waterTemperature": 16.1,
+        "airTemperature": 13.9,
+        "windSpeed": 8.1
+      },
+      "submittedAt": "2026-11-21T10:11:00Z"
+    },
+    {
+      "id": "SES-034",
+      "clientId": "demo-034",
+      "waterman": "sara.k",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-21",
+      "startTime": "10:00",
+      "endTime": "11:35",
+      "declaredDuration": null,
+      "durationMinutes": 95,
+      "durationSource": "timer",
+      "attendance": {
+        "swimmers": 2,
+        "nauticalUsers": 34,
+        "boatsFishing": null,
+        "boatsLeisure": null,
+        "boatsSailing": 0
+      },
+      "products": [
+        "creme_solaire",
+        "parfum_deodorant"
+      ],
+      "wasteLevel": "aucun",
+      "pollution": [],
+      "symptoms": null,
+      "conditions": {
+        "waveHeight": 1.9,
+        "wavePeriod": 10.8,
+        "swellHeight": 1.88,
+        "waterTemperature": 16.1,
+        "airTemperature": 16.5,
+        "windSpeed": 19.6
+      },
+      "submittedAt": "2026-11-21T10:51:00Z"
+    },
+    {
+      "id": "SES-035",
+      "clientId": "demo-035",
+      "waterman": "maite.l",
+      "spotId": "64122-cote-des-basques",
+      "activity": "longboard",
+      "date": "2026-11-21",
+      "startTime": "12:00",
+      "endTime": "13:30",
+      "declaredDuration": null,
+      "durationMinutes": 90,
+      "durationSource": "hours",
+      "attendance": {
+        "swimmers": 3,
+        "nauticalUsers": null,
+        "boatsFishing": null,
+        "boatsLeisure": null,
+        "boatsSailing": null
+      },
+      "products": [
+        "cigarette"
+      ],
+      "wasteLevel": "aucun",
+      "pollution": [],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 1.82,
+        "wavePeriod": 10.6,
+        "swellHeight": 1.76,
+        "waterTemperature": 16.1,
+        "airTemperature": 17.3,
+        "windSpeed": 28.3
+      },
+      "submittedAt": "2026-11-21T13:22:00Z"
+    },
+    {
+      "id": "SES-036",
+      "clientId": "demo-036",
+      "waterman": "inaki.z",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-21",
+      "startTime": "12:15",
+      "endTime": "13:25",
+      "declaredDuration": null,
+      "durationMinutes": 70,
+      "durationSource": "timer",
+      "attendance": {
+        "swimmers": null,
+        "nauticalUsers": null,
+        "boatsFishing": 2,
+        "boatsLeisure": null,
+        "boatsSailing": null
+      },
+      "products": [],
+      "wasteLevel": "aucun",
+      "pollution": [],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 1.82,
+        "wavePeriod": 10.6,
+        "swellHeight": 1.76,
+        "waterTemperature": 16.1,
+        "airTemperature": 17.3,
+        "windSpeed": 28.3
+      },
+      "submittedAt": "2026-11-21T12:43:00Z"
+    },
+    {
+      "id": "SES-037",
+      "clientId": "demo-037",
+      "waterman": "tom.e",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-21",
+      "startTime": "12:45",
+      "endTime": "14:15",
+      "declaredDuration": null,
+      "durationMinutes": 90,
+      "durationSource": "timer",
+      "attendance": {
+        "swimmers": null,
+        "nauticalUsers": 25,
+        "boatsFishing": null,
+        "boatsLeisure": 1,
+        "boatsSailing": 0
+      },
+      "products": [],
+      "wasteLevel": "aucun",
+      "pollution": [],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 1.82,
+        "wavePeriod": 10.6,
+        "swellHeight": 1.76,
+        "waterTemperature": 16.1,
+        "airTemperature": 17.3,
+        "windSpeed": 28.3
+      },
+      "submittedAt": "2026-11-21T14:06:00Z"
+    },
+    {
+      "id": "SES-038",
+      "clientId": "demo-038",
+      "waterman": "tom.e",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-23",
+      "startTime": "09:15",
+      "endTime": "10:35",
+      "declaredDuration": null,
+      "durationMinutes": 80,
+      "durationSource": "timer",
+      "attendance": {
+        "swimmers": 2,
+        "nauticalUsers": 22,
+        "boatsFishing": null,
+        "boatsLeisure": null,
+        "boatsSailing": null
+      },
+      "products": [],
+      "wasteLevel": "aucun",
+      "pollution": [
+        "mousse",
+        "odeur",
+        "megots"
+      ],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 2.02,
+        "wavePeriod": 9.05,
+        "swellHeight": 2,
+        "waterTemperature": 15.7,
+        "airTemperature": 12.8,
+        "windSpeed": 20.9
+      },
+      "submittedAt": "2026-11-23T09:47:00Z"
+    },
+    {
+      "id": "SES-039",
+      "clientId": "demo-039",
+      "waterman": "sara.k",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-23",
+      "startTime": "11:15",
+      "endTime": "12:45",
+      "declaredDuration": null,
+      "durationMinutes": 90,
+      "durationSource": "timer",
+      "attendance": {
+        "swimmers": 1,
+        "nauticalUsers": 25,
+        "boatsFishing": 1,
+        "boatsLeisure": 0,
+        "boatsSailing": null
+      },
+      "products": [],
+      "wasteLevel": "beaucoup",
+      "pollution": [
+        "dechets_plastiques",
+        "eau_coloree"
+      ],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 1.96,
+        "wavePeriod": 9.25,
+        "swellHeight": 1.94,
+        "waterTemperature": 15.7,
+        "airTemperature": 13.8,
+        "windSpeed": 19.4
+      },
+      "submittedAt": "2026-11-23T13:05:00Z"
+    },
+    {
+      "id": "SES-040",
+      "clientId": "demo-040",
+      "waterman": "hugo.d",
+      "spotId": "64122-cote-des-basques",
+      "activity": "bodyboard",
+      "date": "2026-11-23",
+      "startTime": "12:45",
+      "endTime": "14:10",
+      "declaredDuration": null,
+      "durationMinutes": 85,
+      "durationSource": "hours",
+      "attendance": {
+        "swimmers": null,
+        "nauticalUsers": 21,
+        "boatsFishing": 2,
+        "boatsLeisure": 1,
+        "boatsSailing": null
+      },
+      "products": [
+        "parfum_deodorant"
+      ],
+      "wasteLevel": "aucun",
+      "pollution": [
+        "eau_coloree",
+        "mousse",
+        "megots"
+      ],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 1.92,
+        "wavePeriod": 9.35,
+        "swellHeight": 1.92,
+        "waterTemperature": 15.8,
+        "airTemperature": 14.2,
+        "windSpeed": 20
+      },
+      "submittedAt": "2026-11-23T13:32:00Z"
+    },
+    {
+      "id": "SES-041",
+      "clientId": "demo-041",
+      "waterman": "inaki.z",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-23",
+      "startTime": "13:00",
+      "endTime": "14:35",
+      "declaredDuration": null,
+      "durationMinutes": 95,
+      "durationSource": "hours",
+      "attendance": {
+        "swimmers": 2,
+        "nauticalUsers": null,
+        "boatsFishing": 0,
+        "boatsLeisure": 1,
+        "boatsSailing": 0
+      },
+      "products": [],
+      "wasteLevel": "aucun",
+      "pollution": [
+        "eau_coloree",
+        "mousse"
+      ],
+      "symptoms": null,
+      "conditions": {
+        "waveHeight": 1.9,
+        "wavePeriod": 9.45,
+        "swellHeight": 1.88,
+        "waterTemperature": 15.8,
+        "airTemperature": 14.5,
+        "windSpeed": 11.3
+      },
+      "submittedAt": "2026-11-23T14:30:00Z"
+    },
+    {
+      "id": "SES-042",
+      "clientId": "demo-042",
+      "waterman": "maite.l",
+      "spotId": "64122-cote-des-basques",
+      "activity": "longboard",
+      "date": "2026-11-24",
+      "startTime": "10:00",
+      "endTime": "11:35",
+      "declaredDuration": null,
+      "durationMinutes": 95,
+      "durationSource": "timer",
+      "attendance": {
+        "swimmers": null,
+        "nauticalUsers": 19,
+        "boatsFishing": 0,
+        "boatsLeisure": null,
+        "boatsSailing": null
+      },
+      "products": [],
+      "wasteLevel": "aucun",
+      "pollution": [
+        "odeur"
+      ],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 1.24,
+        "wavePeriod": 10,
+        "swellHeight": 1.22,
+        "waterTemperature": 15.6,
+        "airTemperature": 11.5,
+        "windSpeed": 13.6
+      },
+      "submittedAt": "2026-11-24T10:57:00Z"
+    },
+    {
+      "id": "SES-043",
+      "clientId": "demo-043",
+      "waterman": "lea.b",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-24",
+      "startTime": "10:10",
+      "endTime": "18:52",
+      "declaredDuration": null,
+      "durationMinutes": 522,
+      "durationSource": "timer",
+      "attendance": {
+        "swimmers": null,
+        "nauticalUsers": 16,
+        "boatsFishing": 1,
+        "boatsLeisure": 1,
+        "boatsSailing": 0
+      },
+      "products": [
+        "creme_solaire",
+        "creme_hydratante"
+      ],
+      "wasteLevel": "aucun",
+      "pollution": [],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 1.24,
+        "wavePeriod": 10,
+        "swellHeight": 1.22,
+        "waterTemperature": 15.6,
+        "airTemperature": 11.5,
+        "windSpeed": 13.6
+      },
+      "submittedAt": "2026-11-24T17:53:00Z"
+    },
+    {
+      "id": "SES-044",
+      "clientId": "demo-044",
+      "waterman": "inaki.z",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-24",
+      "startTime": "15:00",
+      "endTime": "15:55",
+      "declaredDuration": null,
+      "durationMinutes": 55,
+      "durationSource": "hours",
+      "attendance": {
+        "swimmers": 1,
+        "nauticalUsers": null,
+        "boatsFishing": null,
+        "boatsLeisure": 1,
+        "boatsSailing": null
+      },
+      "products": [],
+      "wasteLevel": "aucun",
+      "pollution": [],
+      "symptoms": null,
+      "conditions": {
+        "waveHeight": 1.12,
+        "wavePeriod": 9.25,
+        "swellHeight": 1.02,
+        "waterTemperature": 15.6,
+        "airTemperature": 15.8,
+        "windSpeed": 23.3
+      },
+      "submittedAt": "2026-11-24T16:15:00Z"
+    },
+    {
+      "id": "SES-045",
+      "clientId": "demo-045",
+      "waterman": "jon.a",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-24",
+      "startTime": "15:00",
+      "endTime": "17:10",
+      "declaredDuration": null,
+      "durationMinutes": 130,
+      "durationSource": "timer",
+      "attendance": {
+        "swimmers": 2,
+        "nauticalUsers": null,
+        "boatsFishing": 2,
+        "boatsLeisure": null,
+        "boatsSailing": null
+      },
+      "products": [],
+      "wasteLevel": "aucun",
+      "pollution": [],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 1.12,
+        "wavePeriod": 9.25,
+        "swellHeight": 1.02,
+        "waterTemperature": 15.6,
+        "airTemperature": 15.8,
+        "windSpeed": 23.3
+      },
+      "submittedAt": "2026-11-24T17:28:00Z"
+    },
+    {
+      "id": "SES-046",
+      "clientId": "demo-046",
+      "waterman": "inaki.z",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-25",
+      "startTime": "09:15",
+      "endTime": "10:25",
+      "declaredDuration": null,
+      "durationMinutes": 70,
+      "durationSource": "hours",
+      "attendance": {
+        "swimmers": null,
+        "nauticalUsers": 31,
+        "boatsFishing": null,
+        "boatsLeisure": 0,
+        "boatsSailing": 0
+      },
+      "products": [],
+      "wasteLevel": "aucun",
+      "pollution": [],
+      "symptoms": null,
+      "conditions": {
+        "waveHeight": 2.2,
+        "wavePeriod": 9.7,
+        "swellHeight": 1.38,
+        "waterTemperature": 15.5,
+        "airTemperature": 11.8,
+        "windSpeed": 25.1
+      },
+      "submittedAt": "2026-11-25T09:42:00Z"
+    },
+    {
+      "id": "SES-047",
+      "clientId": "demo-047",
+      "waterman": "hugo.d",
+      "spotId": "64122-cote-des-basques",
+      "activity": "bodyboard",
+      "date": "2026-11-25",
+      "startTime": "10:45",
+      "endTime": "11:55",
+      "declaredDuration": null,
+      "durationMinutes": 70,
+      "durationSource": "timer",
+      "attendance": {
+        "swimmers": 1,
+        "nauticalUsers": 23,
+        "boatsFishing": 1,
+        "boatsLeisure": null,
+        "boatsSailing": 0
+      },
+      "products": [],
+      "wasteLevel": "aucun",
+      "pollution": [],
+      "symptoms": null,
+      "conditions": {
+        "waveHeight": 2.3,
+        "wavePeriod": 9.65,
+        "swellHeight": 1.24,
+        "waterTemperature": 15.5,
+        "airTemperature": 11.9,
+        "windSpeed": 26.8
+      },
+      "submittedAt": "2026-11-25T11:42:00Z"
+    },
+    {
+      "id": "SES-048",
+      "clientId": "demo-048",
+      "waterman": "sara.k",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-25",
+      "startTime": "13:45",
+      "endTime": "15:20",
+      "declaredDuration": null,
+      "durationMinutes": 95,
+      "durationSource": "timer",
+      "attendance": {
+        "swimmers": 2,
+        "nauticalUsers": 33,
+        "boatsFishing": null,
+        "boatsLeisure": null,
+        "boatsSailing": 0
+      },
+      "products": [],
+      "wasteLevel": "aucun",
+      "pollution": [],
+      "symptoms": null,
+      "conditions": {
+        "waveHeight": 2.54,
+        "wavePeriod": 9.95,
+        "swellHeight": 2.04,
+        "waterTemperature": 15.5,
+        "airTemperature": 9.6,
+        "windSpeed": 27.9
+      },
+      "submittedAt": "2026-11-25T14:34:00Z"
+    },
+    {
+      "id": "SES-049",
+      "clientId": "demo-049",
+      "waterman": "tom.e",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-26",
+      "startTime": "13:15",
+      "endTime": "15:00",
+      "declaredDuration": null,
+      "durationMinutes": 105,
+      "durationSource": "hours",
+      "attendance": {
+        "swimmers": null,
+        "nauticalUsers": 17,
+        "boatsFishing": 2,
+        "boatsLeisure": null,
+        "boatsSailing": null
+      },
+      "products": [],
+      "wasteLevel": "aucun",
+      "pollution": [
+        "mousse",
+        "odeur",
+        "megots"
+      ],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 2.08,
+        "wavePeriod": 8.5,
+        "swellHeight": 2,
+        "waterTemperature": 15.3,
+        "airTemperature": 14.4,
+        "windSpeed": 31.7
+      },
+      "submittedAt": "2026-11-26T15:11:00Z"
+    },
+    {
+      "id": "SES-050",
+      "clientId": "demo-050",
+      "waterman": "lea.b",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-27",
+      "startTime": "10:15",
+      "endTime": "11:35",
+      "declaredDuration": null,
+      "durationMinutes": 80,
+      "durationSource": "timer",
+      "attendance": {
+        "swimmers": 0,
+        "nauticalUsers": 12,
+        "boatsFishing": null,
+        "boatsLeisure": null,
+        "boatsSailing": null
+      },
+      "products": [],
+      "wasteLevel": "aucun",
+      "pollution": [],
+      "symptoms": [
+        "irritation_cutanee"
+      ],
+      "conditions": {
+        "waveHeight": 0.9,
+        "wavePeriod": 8.5,
+        "swellHeight": 0.9,
+        "waterTemperature": 15.2,
+        "airTemperature": 10.8,
+        "windSpeed": 12.6
+      },
+      "submittedAt": "2026-11-27T11:39:00Z"
+    },
+    {
+      "id": "SES-051",
+      "clientId": "demo-051",
+      "waterman": "inaki.z",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-27",
+      "startTime": "11:15",
+      "endTime": "12:55",
+      "declaredDuration": null,
+      "durationMinutes": 100,
+      "durationSource": "timer",
+      "attendance": {
+        "swimmers": null,
+        "nauticalUsers": 9,
+        "boatsFishing": null,
+        "boatsLeisure": 0,
+        "boatsSailing": 0
+      },
+      "products": [
+        "parfum_deodorant"
+      ],
+      "wasteLevel": "quelques",
+      "pollution": [
+        "dechets_plastiques"
+      ],
+      "symptoms": null,
+      "conditions": {
+        "waveHeight": 0.88,
+        "wavePeriod": 8.6,
+        "swellHeight": 0.88,
+        "waterTemperature": 15.2,
+        "airTemperature": 12.3,
+        "windSpeed": 10
+      },
+      "submittedAt": "2026-11-27T13:17:00Z"
+    },
+    {
+      "id": "SES-052",
+      "clientId": "demo-052",
+      "waterman": "maite.l",
+      "spotId": "64122-cote-des-basques",
+      "activity": "longboard",
+      "date": "2026-11-27",
+      "startTime": "12:00",
+      "endTime": "13:50",
+      "declaredDuration": null,
+      "durationMinutes": 110,
+      "durationSource": "hours",
+      "attendance": {
+        "swimmers": 2,
+        "nauticalUsers": 11,
+        "boatsFishing": null,
+        "boatsLeisure": 0,
+        "boatsSailing": 0
+      },
+      "products": [
+        "creme_solaire"
+      ],
+      "wasteLevel": "aucun",
+      "pollution": [],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 0.86,
+        "wavePeriod": 8.7,
+        "swellHeight": 0.86,
+        "waterTemperature": 15.2,
+        "airTemperature": 13.9,
+        "windSpeed": 8.3
+      },
+      "submittedAt": "2026-11-27T13:21:00Z"
+    },
+    {
+      "id": "SES-053",
+      "clientId": "demo-053",
+      "waterman": "hugo.d",
+      "spotId": "64122-cote-des-basques",
+      "activity": "bodyboard",
+      "date": "2026-11-27",
+      "startTime": "12:45",
+      "endTime": "13:45",
+      "declaredDuration": null,
+      "durationMinutes": 60,
+      "durationSource": "timer",
+      "attendance": {
+        "swimmers": null,
+        "nauticalUsers": 12,
+        "boatsFishing": null,
+        "boatsLeisure": null,
+        "boatsSailing": null
+      },
+      "products": [],
+      "wasteLevel": "aucun",
+      "pollution": [],
+      "symptoms": null,
+      "conditions": {
+        "waveHeight": 0.86,
+        "wavePeriod": 8.7,
+        "swellHeight": 0.86,
+        "waterTemperature": 15.2,
+        "airTemperature": 13.9,
+        "windSpeed": 8.3
+      },
+      "submittedAt": "2026-11-27T13:30:00Z"
+    },
+    {
+      "id": "SES-054",
+      "clientId": "demo-054",
+      "waterman": "jon.a",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-27",
+      "startTime": "13:15",
+      "endTime": "15:00",
+      "declaredDuration": null,
+      "durationMinutes": 105,
+      "durationSource": "timer",
+      "attendance": {
+        "swimmers": 1,
+        "nauticalUsers": null,
+        "boatsFishing": null,
+        "boatsLeisure": null,
+        "boatsSailing": 0
+      },
+      "products": [
+        "creme_hydratante"
+      ],
+      "wasteLevel": "aucun",
+      "pollution": [],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 0.84,
+        "wavePeriod": 8.8,
+        "swellHeight": 0.84,
+        "waterTemperature": 15.2,
+        "airTemperature": 14.9,
+        "windSpeed": 5
+      },
+      "submittedAt": "2026-11-27T14:20:00Z"
+    },
+    {
+      "id": "SES-055",
+      "clientId": "demo-055",
+      "waterman": "nina.p",
+      "spotId": "64122-cote-des-basques",
+      "activity": "bodyboard",
+      "date": "2026-11-27",
+      "startTime": "13:45",
+      "endTime": "14:30",
+      "declaredDuration": null,
+      "durationMinutes": 45,
+      "durationSource": "hours",
+      "attendance": {
+        "swimmers": 1,
+        "nauticalUsers": 13,
+        "boatsFishing": null,
+        "boatsLeisure": null,
+        "boatsSailing": 0
+      },
+      "products": [],
+      "wasteLevel": "aucun",
+      "pollution": [],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 0.84,
+        "wavePeriod": 8.8,
+        "swellHeight": 0.84,
+        "waterTemperature": 15.2,
+        "airTemperature": 14.9,
+        "windSpeed": 5
+      },
+      "submittedAt": "2026-11-27T14:04:00Z"
+    },
+    {
+      "id": "SES-056",
+      "clientId": "demo-056",
+      "waterman": "jon.a",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-28",
+      "startTime": "11:45",
+      "endTime": "13:35",
+      "declaredDuration": null,
+      "durationMinutes": 110,
+      "durationSource": "timer",
+      "attendance": {
+        "swimmers": 1,
+        "nauticalUsers": 22,
+        "boatsFishing": 0,
+        "boatsLeisure": 0,
+        "boatsSailing": null
+      },
+      "products": [
+        "creme_solaire"
+      ],
+      "wasteLevel": "quelques",
+      "pollution": [
+        "dechets_plastiques"
+      ],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 2.46,
+        "wavePeriod": 14.9,
+        "swellHeight": 2.46,
+        "waterTemperature": 15.2,
+        "airTemperature": 11.2,
+        "windSpeed": 7.4
+      },
+      "submittedAt": "2026-11-28T13:01:00Z"
+    },
+    {
+      "id": "SES-057",
+      "clientId": "demo-057",
+      "waterman": "sara.k",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-28",
+      "startTime": "12:45",
+      "endTime": "13:55",
+      "declaredDuration": null,
+      "durationMinutes": 70,
+      "durationSource": "hours",
+      "attendance": {
+        "swimmers": null,
+        "nauticalUsers": 39,
+        "boatsFishing": 1,
+        "boatsLeisure": 0,
+        "boatsSailing": null
+      },
+      "products": [
+        "cigarette"
+      ],
+      "wasteLevel": "quelques",
+      "pollution": [
+        "dechets_plastiques",
+        "eau_coloree",
+        "mousse"
+      ],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 2.46,
+        "wavePeriod": 14.75,
+        "swellHeight": 2.46,
+        "waterTemperature": 15.2,
+        "airTemperature": 13.3,
+        "windSpeed": 4.5
+      },
+      "submittedAt": "2026-11-28T14:25:00Z"
+    },
+    {
+      "id": "SES-058",
+      "clientId": "demo-058",
+      "waterman": "lea.b",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-28",
+      "startTime": "13:15",
+      "endTime": "14:30",
+      "declaredDuration": null,
+      "durationMinutes": 75,
+      "durationSource": "hours",
+      "attendance": {
+        "swimmers": 2,
+        "nauticalUsers": null,
+        "boatsFishing": null,
+        "boatsLeisure": null,
+        "boatsSailing": null
+      },
+      "products": [],
+      "wasteLevel": "aucun",
+      "pollution": [],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 2.48,
+        "wavePeriod": 14.55,
+        "swellHeight": 2.48,
+        "waterTemperature": 15.2,
+        "airTemperature": 14.8,
+        "windSpeed": 1.4
+      },
+      "submittedAt": "2026-11-28T14:27:00Z"
+    },
+    {
+      "id": "SES-059",
+      "clientId": "demo-059",
+      "waterman": "jon.a",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-29",
+      "startTime": "09:00",
+      "endTime": "10:55",
+      "declaredDuration": null,
+      "durationMinutes": 115,
+      "durationSource": "hours",
+      "attendance": {
+        "swimmers": null,
+        "nauticalUsers": 24,
+        "boatsFishing": null,
+        "boatsLeisure": 0,
+        "boatsSailing": 0
+      },
+      "products": [],
+      "wasteLevel": "aucun",
+      "pollution": [
+        "odeur"
+      ],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 1.84,
+        "wavePeriod": 12.9,
+        "swellHeight": 1.84,
+        "waterTemperature": 15.2,
+        "airTemperature": 13,
+        "windSpeed": 8.1
+      },
+      "submittedAt": "2026-11-29T11:07:00Z"
+    },
+    {
+      "id": "SES-060",
+      "clientId": "demo-060",
+      "waterman": "sara.k",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-29",
+      "startTime": "11:45",
+      "endTime": "13:30",
+      "declaredDuration": null,
+      "durationMinutes": 105,
+      "durationSource": "hours",
+      "attendance": {
+        "swimmers": 3,
+        "nauticalUsers": 26,
+        "boatsFishing": 0,
+        "boatsLeisure": 1,
+        "boatsSailing": null
+      },
+      "products": [],
+      "wasteLevel": "aucun",
+      "pollution": [],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 1.84,
+        "wavePeriod": 12.7,
+        "swellHeight": 1.84,
+        "waterTemperature": 15.2,
+        "airTemperature": 14.9,
+        "windSpeed": 30.3
+      },
+      "submittedAt": "2026-11-29T13:23:00Z"
+    },
+    {
+      "id": "SES-061",
+      "clientId": "demo-061",
+      "waterman": "nina.p",
+      "spotId": "64122-cote-des-basques",
+      "activity": "bodyboard",
+      "date": "2026-11-29",
+      "startTime": "13:45",
+      "endTime": "15:05",
+      "declaredDuration": null,
+      "durationMinutes": 80,
+      "durationSource": "hours",
+      "attendance": {
+        "swimmers": null,
+        "nauticalUsers": null,
+        "boatsFishing": null,
+        "boatsLeisure": 1,
+        "boatsSailing": 0
+      },
+      "products": [
+        "parfum_deodorant",
+        "cigarette"
+      ],
+      "wasteLevel": "quelques",
+      "pollution": [
+        "dechets_plastiques",
+        "odeur"
+      ],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 1.86,
+        "wavePeriod": 12.5,
+        "swellHeight": 1.84,
+        "waterTemperature": 15.2,
+        "airTemperature": 14,
+        "windSpeed": 27
+      },
+      "submittedAt": "2026-11-29T15:32:00Z"
+    },
+    {
+      "id": "SES-062",
+      "clientId": "demo-062",
+      "waterman": "inaki.z",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-30",
+      "startTime": "09:45",
+      "endTime": "11:15",
+      "declaredDuration": null,
+      "durationMinutes": 90,
+      "durationSource": "timer",
+      "attendance": {
+        "swimmers": 3,
+        "nauticalUsers": 22,
+        "boatsFishing": null,
+        "boatsLeisure": null,
+        "boatsSailing": 0
+      },
+      "products": [],
+      "wasteLevel": "aucun",
+      "pollution": [],
+      "symptoms": [
+        "irritation_cutanee"
+      ],
+      "conditions": {
+        "waveHeight": 1.72,
+        "wavePeriod": 12.3,
+        "swellHeight": 1.72,
+        "waterTemperature": 15.2,
+        "airTemperature": 8.3,
+        "windSpeed": 9.6
+      },
+      "submittedAt": "2026-11-30T10:34:00Z"
+    },
+    {
+      "id": "SES-063",
+      "clientId": "demo-063",
+      "waterman": "nina.p",
+      "spotId": "64122-cote-des-basques",
+      "activity": "bodyboard",
+      "date": "2026-11-30",
+      "startTime": "13:00",
+      "endTime": "14:05",
+      "declaredDuration": null,
+      "durationMinutes": 65,
+      "durationSource": "timer",
+      "attendance": {
+        "swimmers": 2,
+        "nauticalUsers": 25,
+        "boatsFishing": 2,
+        "boatsLeisure": 1,
+        "boatsSailing": null
+      },
+      "products": [
+        "creme_solaire"
+      ],
+      "wasteLevel": "aucun",
+      "pollution": [],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 1.82,
+        "wavePeriod": 12.5,
+        "swellHeight": 1.82,
+        "waterTemperature": 15.2,
+        "airTemperature": 10,
+        "windSpeed": 8.8
+      },
+      "submittedAt": "2026-11-30T14:03:00Z"
+    },
+    {
+      "id": "SES-064",
+      "clientId": "demo-064",
+      "waterman": "sara.k",
+      "spotId": "64122-cote-des-basques",
+      "activity": "surf",
+      "date": "2026-11-30",
+      "startTime": "13:15",
+      "endTime": "14:30",
+      "declaredDuration": null,
+      "durationMinutes": 75,
+      "durationSource": "hours",
+      "attendance": {
+        "swimmers": null,
+        "nauticalUsers": 16,
+        "boatsFishing": null,
+        "boatsLeisure": null,
+        "boatsSailing": null
+      },
+      "products": [],
+      "wasteLevel": "aucun",
+      "pollution": [],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 1.82,
+        "wavePeriod": 12.5,
+        "swellHeight": 1.82,
+        "waterTemperature": 15.2,
+        "airTemperature": 10,
+        "windSpeed": 8.8
+      },
+      "submittedAt": "2026-11-30T13:41:00Z"
+    },
+    {
+      "id": "SES-065",
+      "clientId": "demo-065",
+      "waterman": "hugo.d",
+      "spotId": "64122-cote-des-basques",
+      "activity": "bodyboard",
+      "date": "2026-11-30",
+      "startTime": "15:00",
+      "endTime": "16:20",
+      "declaredDuration": null,
+      "durationMinutes": 80,
+      "durationSource": "timer",
+      "attendance": {
+        "swimmers": 3,
+        "nauticalUsers": 30,
+        "boatsFishing": null,
+        "boatsLeisure": 0,
+        "boatsSailing": 0
+      },
+      "products": [],
+      "wasteLevel": "aucun",
+      "pollution": [],
+      "symptoms": [],
+      "conditions": {
+        "waveHeight": 1.78,
+        "wavePeriod": 12.35,
+        "swellHeight": 1.78,
+        "waterTemperature": 15.2,
+        "airTemperature": 11.8,
+        "windSpeed": 7.6
+      },
+      "submittedAt": "2026-11-30T15:45:00Z"
+    }
+  ]
+}

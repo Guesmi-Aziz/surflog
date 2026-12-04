@@ -3,6 +3,10 @@ import { ListChecks, Waves, Wind } from 'lucide-react';
 import SessionPage from './pages/SessionPage.jsx';
 import HistoryPage from './pages/HistoryPage.jsx';
 import ConditionsPage from './pages/ConditionsPage.jsx';
+import { SurfriderLayout } from './components/surfrider/Parts.jsx';
+import DashboardPage from './pages/surfrider/DashboardPage.jsx';
+import VerificationPage from './pages/surfrider/VerificationPage.jsx';
+import AnomalyPage from './pages/surfrider/AnomalyPage.jsx';
 import { useOutbox } from './lib/outbox.js';
 import { useStored } from './lib/storage.js';
 
@@ -39,6 +43,11 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="surfrider" element={<SurfriderLayout />}>
+          <Route index element={<DashboardPage />} />
+          <Route path="verification" element={<VerificationPage />} />
+          <Route path="anomalies/:anomalyId" element={<AnomalyPage />} />
+        </Route>
         <Route element={<Layout />}>
           <Route index element={<SessionPage />} />
           <Route path="conditions" element={<ConditionsPage />} />
