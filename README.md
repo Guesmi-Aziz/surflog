@@ -4,6 +4,20 @@ Nuit de l'Info 2026, **sujet national** (Surfrider Foundation) : suivre l'activi
 surfeur·euse·s et leur exposition au milieu, et remonter à Surfrider les données qui appuient la
 surveillance des eaux littorales toute l'année.
 
+**Application en ligne : https://surflog.vercel.app**
+
+| Pour | Adresse |
+|---|---|
+| Les surfeur·euse·s (sur téléphone) | https://surflog.vercel.app |
+| Surfrider : tableau de bord et Data Detective (sur ordinateur) | https://surflog.vercel.app/surfrider |
+| Vérification d'un résultat | https://surflog.vercel.app/surfrider/verification |
+
+Pour voir « Mes stats » remplies, choisir le pseudo d'un surfeur de la démo, par exemple `lea.b`.
+Les sessions et décisions ajoutées en ligne sont réinitialisées régulièrement (voir
+[Déploiement](#déploiement-vercel)) ; les données de démo restent identiques.
+
+Dossier de rendu : [docs/rendu/SurfLog-rendu.pdf](docs/rendu/SurfLog-rendu.pdf).
+
 ## Plan
 
 | # | Étape | État |
@@ -28,7 +42,7 @@ Version de production (installable, hors ligne) :
 cd front-end && npm run build && npm run preview  # http://localhost:4173
 ```
 
-Espace Surfrider : http://localhost:5173/surfrider (lien aussi depuis « Mes sessions »).
+Espace Surfrider : http://localhost:5173/surfrider (carte « À quoi servent vos sessions » sur l'accueil).
 `npm run seed` (dans `back-end`) remet la démo à zéro. Pour voir « Mes stats » remplies, prendre
 le pseudo d'un surfeur de la démo (par exemple `lea.b` ou `inaki.z`).
 
@@ -40,7 +54,9 @@ mémoire, chargée au démarrage de chaque instance (spots officiels et démo, e
 sessions envoyées vivent aussi longtemps que l'instance : suffisant pour une démonstration, une
 vraie mise en production demanderait une base hébergée.
 
-Sur vercel.com : *Add New → Project*, importer le dépôt GitHub, garder le dossier racine `./`
+En ligne sur https://surflog.vercel.app, redéployé à chaque `git push` sur `main`.
+
+Pour un nouveau projet, sur vercel.com : *Add New → Project*, importer le dépôt GitHub, garder le dossier racine `./`
 et le préréglage *Other* (tout est dans `vercel.json`), puis *Deploy*. Vérifier ensuite
 `/api/health`.
 
