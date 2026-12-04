@@ -47,8 +47,9 @@ Depuis ce chiffre, bouton « Vérifier ce résultat » :
    fait à la saisie) ; les contrôles comparent donc les sessions entre elles.
    - **Doublon** : la même session envoyée deux fois (chrono puis saisie à la main, `clientId`
      différents) : −1 h 20.
-   - **Durée incohérente** : un chrono pas arrêté, plus de 4 h et fin après le coucher du soleil
-     (calculé pour le spot) ; durée remplacée par la médiane de la personne : −7 h 07.
+   - **Durée incohérente** : un chrono pas arrêté, plus de 4 h d'affilée dans l'eau (l'heure du
+     coucher du soleil au spot est donnée comme preuve) ; durée remplacée par la médiane de la
+     personne : −7 h 07.
    La simulation est calculée par le serveur, sans rien modifier, et compare le résultat initial au
    résultat estimé.
 3. **Décider** : accepter la correction, la laisser à vérifier, ou dire que ce n'est pas une erreur,
@@ -60,8 +61,18 @@ session en novembre à la Côte des Basques crée une nouvelle anomalie.
 
 ## Sobriété (GreenSkill)
 
-Le projet est passé au skill GreenSkill : 5 corrections, mesurées quand c'était possible (par
+Le projet est passé au skill GreenSkill : 6 corrections, mesurées quand c'était possible (par
 exemple, « spots près de moi » est 22 fois plus rapide, à résultats identiques). Rapport :
 [docs/rapport-greenskill.md](docs/rapport-greenskill.md).
+
+## Dossier de rendu
+
+[docs/rendu/SurfLog-rendu.pdf](docs/rendu/SurfLog-rendu.pdf) (6 pages). Pour le refaire, avec les deux
+serveurs lancés en version de production sur une base de démo neuve :
+
+```bash
+node docs/rendu/captures.mjs                         # captures de l'application réelle
+python3 docs/rendu/generer_pdf.py --url https://…    # PDF (Chrome headless)
+```
 
 Détails : [back-end/README.md](back-end/README.md), [front-end/README.md](front-end/README.md).

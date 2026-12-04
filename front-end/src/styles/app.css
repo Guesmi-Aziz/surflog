@@ -77,6 +77,11 @@ h1, h2, p { margin: 0; }
   border-radius: var(--radius-field);
 }
 .tabbar__item.active { color: var(--buoy); font-weight: 700; }
+/* Phones: four labels on one line each ("Mes sessions" wrapped at 390 px). */
+@media (max-width: 30rem) {
+  .tabbar { gap: 0.15rem; padding-inline: 0.25rem; }
+  .tabbar__item { flex: 1 1 0; min-width: 0; padding-inline: 0.15rem; white-space: nowrap; font-size: 0.8rem; }
+}
 .tabbar__item:focus-visible { outline-color: var(--buoy); }
 .tabbar__badge, .tabbar__dot {
   position: absolute; top: 0.3rem; left: calc(50% + 0.6rem);
